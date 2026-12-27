@@ -1,0 +1,24 @@
+# =============================================================================
+# TerraVue Python Dependencies (Windows + NVIDIA RTX 4060 8GB / CUDA 12.8)
+# =============================================================================
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# Deep Learning & Computer Vision (explicit CUDA 12.8 GPU builds)
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+
+# Core Numerical, ML Evaluation & Image Processing
+numpy>=1.26.0,<3.0.0
+pandas>=2.2.0
+pillow>=10.3.0
+scikit-learn>=1.5.0
+matplotlib>=3.9.0
+tqdm>=4.66.0
+
+# Configuration & Utilities
+python-dotenv>=1.0.1
+pyyaml>=6.0.2
+
+# Testing
+pytest>=8.3.0
+pytest-cov>=5.0.0
