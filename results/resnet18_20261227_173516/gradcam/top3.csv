@@ -1,0 +1,7 @@
+path,actual,a_verifier,classe_1,score_1,classe_2,score_2,classe_3,score_3
+eurosat/2750/PermanentCrop/PermanentCrop_1526.jpg,PermanentCrop,False,PermanentCrop,0.9996786117553711,AnnualCrop,0.00020980204863008112,HerbaceousVegetation,7.904970698291436e-05
+eurosat/2750/PermanentCrop/PermanentCrop_2423.jpg,PermanentCrop,False,HerbaceousVegetation,0.8057132959365845,PermanentCrop,0.16458934545516968,Forest,0.01230399776250124
+eurosat/2750/SeaLake/SeaLake_1735.jpg,SeaLake,True,SeaLake,0.4783860146999359,AnnualCrop,0.3652658462524414,HerbaceousVegetation,0.11262167990207672
+eurosat/2750/SeaLake/SeaLake_2182.jpg,SeaLake,False,Forest,0.9663492441177368,HerbaceousVegetation,0.021828962489962578,SeaLake,0.009822927415370941
+eurosat/2750/AnnualCrop/AnnualCrop_1153.jpg,AnnualCrop,False,AnnualCrop,0.9999260902404785,Pasture,3.368057878105901e-05,PermanentCrop,2.97902606689604e-05
+eurosat/2750/AnnualCrop/AnnualCrop_238.jpg,AnnualCrop,False,PermanentCrop,0.9901795387268066,AnnualCrop,0.005573957692831755,Pasture,0.002006588503718376

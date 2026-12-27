@@ -1,0 +1,26 @@
+{
+  "flagged": 2,
+  "total": 20,
+  "target": 14,
+  "passed": false,
+  "confidence_threshold": 0.6,
+  "entropy_threshold": 1.2,
+  "margin_threshold": 0.15,
+  "checkpoint_epoch": 4,
+  "device": "cuda",
+  "manifest_sha256": "4c856e450f23ed43b909f50498a55b8e4344a78dffef540ed568744231a9cf59",
+  "by_category": {
+    "echelle": {
+      "sum": 0,
+      "count": 7
+    },
+    "hors_sujet": {
+      "sum": 1,
+      "count": 6
+    },
+    "nuage": {
+      "sum": 1,
+      "count": 7
+    }
+  }
+}

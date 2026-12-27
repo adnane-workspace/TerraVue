@@ -15,7 +15,7 @@ from src.vision.dataset import create_eurosat_dataloaders
 from src.vision.scratch_cnn import ScratchCNN
 
 
-def train(epochs=2, output=Path("models/scratch_baseline")):
+def train(epochs=2, output=Path("models/scratch_baseline"), initial_weights=None, lr=0.001, model_factory=ScratchCNN):
     if epochs < 1:
         raise ValueError("epochs must be positive")
     cfg = replace(get_eurosat_config(), num_workers=0, batch_size=64)
@@ -24,16 +24,27 @@ def train(epochs=2, output=Path("models/scratch_baseline")):
     torch.manual_seed(cfg.random_seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     loaders = create_eurosat_dataloaders(cfg)
-    model = ScratchCNN().to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=0.001)
+    model = model_factory().to(device)
+    classes = list(loaders["val"].dataset.dataset.classes)
+    start_epoch = 0
+    best = -1.0
+    if initial_weights is not None:
+        initial = torch.load(initial_weights, map_location=device, weights_only=True)
+        if initial["classes"] != classes:
+            raise ValueError("Checkpoint and dataset class names differ")
+        model.load_state_dict(initial["model_state_dict"])
+        start_epoch = initial["epoch"]
+        best = initial["validation_macro_f1"]
+    optimizer = torch.optim.AdamW(model.parameters(), lr=lr)
     criterion = torch.nn.CrossEntropyLoss()
     output.mkdir(parents=True, exist_ok=False)
-    best = -1.0
+    if initial_weights is not None:
+        torch.save(initial, output / "best.pt")
     print(f"Training on {device}, seed={cfg.random_seed}, batch={cfg.batch_size}", flush=True)
     with (output / "history.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(("epoch", "train_loss", "val_loss", "val_macro_f1", "seconds"))
-        for epoch in range(1, epochs + 1):
+        for epoch in range(start_epoch + 1, start_epoch + epochs + 1):
             start = perf_counter()
             losses = {}
             truth, predictions = [], []
@@ -71,4 +82,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--epochs", type=int, default=2)
     parser.add_argument("--output", type=Path, default=Path("models/scratch_baseline"))
+    parser.add_argument("--initial-weights", type=Path)
+    parser.add_argument("--lr", type=float, default=0.001)
     train(**vars(parser.parse_args()))
+

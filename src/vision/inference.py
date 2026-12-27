@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Dict, List, Optional, Sequence
 
 import numpy as np
@@ -12,6 +12,7 @@ import torch.nn.functional as F
 from torch import Tensor, nn
 
 from src.config import EUROSAT_CLASSES, TerraVueConfig, get_config
+from src.vision.review_gate import ImageReviewGate, image_features
 from src.vision.explainability import GradCAM
 
 
@@ -167,7 +168,9 @@ class VisionPredictor:
         model: nn.Module,
         config: TerraVueConfig | None = None,
         device: str | None = None,
+        review_gate: ImageReviewGate | None = None,
     ) -> None:
+        self.review_gate = review_gate
         self.config = config or get_config()
         self.device = torch.device(device or self.config.hardware.resolve_device())
         self.model = model.to(self.device)
@@ -201,6 +204,16 @@ class VisionPredictor:
             margin_threshold=self.config.vision.margin_threshold,
         )
 
+        if self.review_gate is not None:
+            distances = self.review_gate.distances(image_features(images))
+            for result, distance in zip(results, distances):
+                if distance > self.review_gate.threshold:
+                    result.uncertainty = replace(
+                        result.uncertainty, is_uncertain=True,
+                        reasons=[*result.uncertainty.reasons,
+                                 f"Aspect atypique pour EuroSAT (distance {distance:.2f})"],
+                    )
+
         if include_gradcam:
             layer = target_layer
             if layer is None and hasattr(self.model, "get_gradcam_target_layer"):
@@ -218,3 +231,4 @@ class VisionPredictor:
                     result.gradcam_heatmap = heatmap
 
         return results
+
