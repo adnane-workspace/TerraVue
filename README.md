@@ -190,3 +190,14 @@ python -m src.vision.train_scratch --epochs 2 --output models/scratch_run_01
 Le contrôle compare les pixels RGB décodés et exporte dans `data/processed/eurosat_split.csv` le chemin relatif, la classe, le sous-ensemble et l'empreinte de chaque tuile. Le découpage stratifié utilise la graine 42. Les JPEG locaux sont distribués par classe, sans fichier de coordonnées associé.
 
 Le premier entraînement utilise AdamW, un taux de 0,001 et des lots de 64. Chaque exécution écrit son historique et les poids de la meilleure époque selon le F1 macro de validation dans un nouveau dossier. Les métriques finales sur le test sont réservées au modèle sélectionné.
+
+## Interface de recherche documentaire
+
+Lancer le serveur local depuis la racine du dépôt, avec les dépendances installées.
+
+```powershell
+python -m src.rag.search build
+python -m src.rag.web
+```
+
+Ouvrir ensuite `http://127.0.0.1:8765` et choisir « Documents RAG ». La recherche affiche jusqu'à cinq passages avec le document, l'organisme, la date, la page et le lien source. L'interface affiche « Information non trouvée dans le corpus » si aucun passage ne dépasse le seuil actuel. Les deux PDF scannés attendent un OCR. La qualité de la recherche a été mesurée à 8/40 sur le premier jeu de questions ; ces résultats doivent être relus avant toute interprétation.

@@ -933,3 +933,12 @@ input:focus-visible {
     padding-top: 22px;
   }
 }
+
+.rag-form{margin:22px 0 14px}
+.rag-form label{display:block;font-weight:700;margin-bottom:10px}
+.rag-controls{display:flex;gap:10px}
+.rag-controls input{flex:1;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:5px;background:var(--white);font:inherit;color:var(--ink)}
+.rag-results{display:grid;gap:14px;margin-top:18px}
+.rag-hit h2{font-size:26px;margin:8px 0}
+.rag-hit p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+@media(max-width:600px){.rag-controls{flex-direction:column}.rag-controls .btn{align-self:flex-start}}

@@ -10,6 +10,7 @@ const sections = {
   gradcam: "Grad-CAM",
   doute: "Signalement du doute",
   maroc: "Atlas du Maroc",
+  rag: "Documents RAG",
 };
 
 const classLabelsFr = {
@@ -1044,6 +1045,51 @@ function bindZoomImages() {
   });
 }
 
+function ragView() {
+  view.innerHTML =
+    heading(
+      "Recherche documentaire",
+      "Explorer les sources",
+      "Recherchez un passage parmi les documents territoriaux. Chaque résultat indique son organisme, sa date et sa page."
+    ) +
+    `<form id="rag-form" class="panel rag-form">
+      <label for="rag-question">Votre question</label>
+      <div class="rag-controls"><input id="rag-question" name="question" maxlength="500" required placeholder="Quelle est la résolution spatiale de Sentinel-2 ?"><button class="btn" type="submit">Rechercher</button></div>
+    </form>
+    <div id="rag-status" class="activeInfo" role="status">La recherche couvre 28 documents indexés. Les deux PDF scannés attendent un OCR.</div>
+    <div id="rag-results" class="rag-results"></div>`;
+
+  const form = view.querySelector("#rag-form");
+  const status = view.querySelector("#rag-status");
+  const results = view.querySelector("#rag-results");
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    const question = form.elements.question.value.trim();
+    if (!question) return;
+    status.textContent = "Recherche en cours…";
+    results.replaceChildren();
+    try {
+      const response = await fetch(`/api/rag/search?q=${encodeURIComponent(question)}`);
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Recherche indisponible.");
+      if (!payload.passages.length) {
+        status.textContent = payload.message;
+        return;
+      }
+      status.textContent = `${payload.passages.length} passage${payload.passages.length > 1 ? "s" : ""} retrouvé${payload.passages.length > 1 ? "s" : ""}. Vérifiez la source avant de conclure.`;
+      results.innerHTML = payload.passages.map((hit) => {
+        const source = new URL(hit.source_url);
+        const safeUrl = ["https:", "http:"].includes(source.protocol) ? source.href : "#";
+        return `<article class="panel rag-hit"><span class="tag">${esc(hit.organization)} · ${esc(hit.publication_date)} · p. ${Number(hit.page)}</span><h2>${esc(hit.title)}</h2><p>${esc(hit.text)}</p><a class="link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">Ouvrir la source ↗</a></article>`;
+      }).join("");
+    } catch (error) {
+      status.textContent = error instanceof TypeError
+        ? "Démarrez le serveur local avec python -m src.rag.web, puis ouvrez http://127.0.0.1:8765."
+        : error.message;
+    }
+  };
+}
+
 function render() {
   const raw = location.hash.slice(1);
   const key = Object.hasOwn(sections, raw) ? raw : "synthese";
@@ -1060,6 +1106,7 @@ function render() {
     gradcam: () => grad("SeaLake"),
     doute: () => doubt("all"),
     maroc: () => atlas(),
+    rag: ragView,
   })[key]();
   document.title = `${sections[key]} · TerraVue`;
   window.scrollTo(0, 0);
