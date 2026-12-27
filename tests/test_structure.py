@@ -33,13 +33,16 @@ REQUIRED_FILES = [
     "scripts/verify_env.py",
     "src/config.py",
     "src/logging_config.py",
+    "src/vision/config.py",
     "src/vision/dataset.py",
+    "src/vision/check_eurosat.py",
     "src/vision/scratch_cnn.py",
     "src/vision/resnet18.py",
     "src/vision/explainability.py",
     "src/vision/inference.py",
     "src/vision/metrics.py",
     "src/vision/change_detection.py",
+    "notebooks/01_dataset_exploration.ipynb",
 ]
 
 REQUIRED_PACKAGES = [

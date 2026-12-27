@@ -57,6 +57,7 @@ data/processed/*
 !data/processed/.gitkeep
 data/external/*
 !data/external/.gitkeep
+*.zip
 
 # Trained model weights & checkpoints
 models/*
