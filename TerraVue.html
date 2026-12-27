@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TerraVue · Atlas des résultats</title>
+  <link rel="stylesheet" href="presentation/style.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#synthese"><span class="mark" aria-hidden="true">◈</span> TerraVue</a>
+      <span class="brandnote">Analyse territoriale par vision satellite</span>
+      <span class="mission">Projet 12 <b>/</b> EuroSAT &amp; Sentinel-2</span>
+    </div>
+  </header>
+
+  <main>
+    <nav aria-label="Sections"></nav>
+    <section id="view" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <strong>TerraVue</strong>
+    <span>EuroSAT RGB (27 000 tuiles) · ResNet18 &amp; ScratchCNN · Copernicus Sentinel-2 (Maroc50)</span>
+  </footer>
+
+  <div id="lightbox" class="modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span id="lightbox-tag" class="tag"></span>
+          <h3 id="lightbox-title" style="margin:4px 0 0"></h3>
+        </div>
+        <button type="button" class="modal-close" id="lightbox-close" aria-label="Fermer">✕ Fermer</button>
+      </div>
+      <div id="lightbox-content"></div>
+    </div>
+  </div>
+
+  <script src="presentation/donnees.js"></script>
+  <script src="presentation/app.js"></script>
+</body>
+</html>
