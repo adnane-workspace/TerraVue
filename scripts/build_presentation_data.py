@@ -146,6 +146,12 @@ def build_payload() -> Dict[str, Any]:
     grad = _read_csv_rows(RESNET_DIR / "gradcam" / "top3.csv")
     f4_bilan = _read_csv_rows(RESNET_DIR / "f4_calibre" / "bilan.csv")
     f4_initial = json.loads((RESNET_DIR / "f4" / "bilan.json").read_text(encoding="utf-8"))
+    maroc_eval_path = RESNET_DIR / "maroc50" / "evaluation.json"
+    maroc_eval = (
+        json.loads(maroc_eval_path.read_text(encoding="utf-8"))
+        if maroc_eval_path.is_file()
+        else None
+    )
 
     return {
         "models": [scratch_metrics, resnet_metrics],
@@ -161,6 +167,7 @@ def build_payload() -> Dict[str, Any]:
         "f4_items": _build_f4_items(),
         "f4_calibration": _build_f4_calibration(),
         "maroc": maroc,
+        "maroc_eval": maroc_eval,
     }
 
 

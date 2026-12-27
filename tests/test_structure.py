@@ -42,6 +42,9 @@ REQUIRED_FILES = [
     "src/vision/inference.py",
     "src/vision/metrics.py",
     "src/vision/change_detection.py",
+    "src/vision/review_gate.py",
+    "src/vision/validation.py",
+    "src/vision/service.py",
     "notebooks/01_dataset_exploration.ipynb",
 ]
 

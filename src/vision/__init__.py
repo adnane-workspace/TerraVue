@@ -39,7 +39,22 @@ from src.vision.metrics import (
     compute_classification_metrics,
 )
 from src.vision.resnet18 import EuroSATResNet18, build_vision_model
+from src.vision.review_gate import ImageReviewGate, image_features
 from src.vision.scratch_cnn import ScratchCNN
+from src.vision.validation import (
+    MAX_FILE_SIZE_BYTES,
+    TileValidationError,
+    ValidatedTile,
+    validate_tile_file,
+)
+
+
+def __getattr__(name: str):
+    if name in {"TerraVueVisionService", "TileAnalysis"}:
+        from src.vision import service
+
+        return getattr(service, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 __all__ = [
     "EuroSATConfig",
@@ -63,6 +78,14 @@ __all__ = [
     "ScratchCNN",
     "EuroSATResNet18",
     "build_vision_model",
+    "ImageReviewGate",
+    "image_features",
+    "MAX_FILE_SIZE_BYTES",
+    "TileValidationError",
+    "ValidatedTile",
+    "validate_tile_file",
+    "TileAnalysis",
+    "TerraVueVisionService",
     "GradCAM",
     "overlay_heatmap",
     "TopKPrediction",

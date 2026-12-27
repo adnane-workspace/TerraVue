@@ -925,16 +925,27 @@ function atlas(initialSector = "", initialQuery = "") {
         <div class="svg-wrap" id="maroc-map"></div>
       </article>
       <article class="panel">
-        <span class="tag">Protocole de double lecture</span>
-        <h3>Évaluation en aveugle</h3>
-        <div class="kv"><span>Tuiles / Secteurs</span><strong>50 tuiles · 10 secteurs</strong></div>
-        <div class="kv"><span>Période d’acquisition</span><span class="mono">Mai – Juin 2024</span></div>
-        <div class="kv"><span>Couverture nuageuse SCL</span><span class="badge ok">0 % sur toutes les tuiles</span></div>
-        <div class="kv"><span>Prédictions modèle</span><span class="badge warn">Réservées (aveugle)</span></div>
-        <p class="activeInfo" style="margin-top:12px;font-size:13px">
-          Après retour des deux fichiers d’annotation, lancer :<br>
-          <code>python -m scripts.maroc50 evaluate annotation_membre_1.csv annotation_membre_2.csv</code>
-        </p>
+        <span class="tag">${data.maroc_eval ? "Résultats après double lecture" : "Protocole de double lecture"}</span>
+        <h3>${data.maroc_eval ? "Évaluation externe Maroc50" : "Évaluation en aveugle"}</h3>
+        ${
+          data.maroc_eval
+            ? `
+          <div class="kv"><span>Tuiles évaluables</span><strong>${data.maroc_eval.n_evaluable} / ${data.maroc_eval.n_total}</strong></div>
+          <div class="kv"><span>Accord brut / Kappa</span><span class="mono">${pct(data.maroc_eval.accord, 1)}${data.maroc_eval.kappa != null ? ` · κ = ${num(data.maroc_eval.kappa, 3)}` : ""}</span></div>
+          <div class="kv"><span>F1 Maroc (classes présentes)</span><strong>${pct(data.maroc_eval.f1_maroc_classes_presentes)}</strong></div>
+          <div class="kv"><span>F1 EuroSAT (mêmes classes)</span><span class="mono">${pct(data.maroc_eval.f1_eurosat_memes_classes)}</span></div>
+          <div class="kv"><span>Écart Maroc vs EuroSAT</span><span class="badge ${data.maroc_eval.ecart_points >= -10 ? "ok" : "warn"}">${num(data.maroc_eval.ecart_points, 2)} pts</span></div>
+          <div class="kv"><span>Classes absentes</span><span class="mono" style="font-size:11px">${data.maroc_eval.classes_absentes.length ? esc(data.maroc_eval.classes_absentes.join(", ")) : "Aucune"}</span></div>`
+            : `
+          <div class="kv"><span>Tuiles / Secteurs</span><strong>50 tuiles · 10 secteurs</strong></div>
+          <div class="kv"><span>Période d’acquisition</span><span class="mono">Mai – Juin 2024</span></div>
+          <div class="kv"><span>Couverture nuageuse SCL</span><span class="badge ok">0 % sur toutes les tuiles</span></div>
+          <div class="kv"><span>Prédictions modèle</span><span class="badge warn">Réservées (aveugle)</span></div>
+          <p class="activeInfo" style="margin-top:12px;font-size:13px">
+            Après retour des deux fichiers d’annotation, lancer :<br>
+            <code>python -m scripts.maroc50 evaluate annotation_membre_1.csv annotation_membre_2.csv</code>
+          </p>`
+        }
       </article>
     </div>
 
