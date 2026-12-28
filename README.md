@@ -196,8 +196,8 @@ Le premier entraînement utilise AdamW, un taux de 0,001 et des lots de 64. Chaq
 Lancer le serveur local depuis la racine du dépôt, avec les dépendances installées.
 
 ```powershell
-python -m src.rag.search build
+python -m src.rag.search build --ocr
 python -m src.rag.web
 ```
 
-Ouvrir ensuite `http://127.0.0.1:8765` et choisir « Documents RAG ». La recherche affiche jusqu'à cinq passages avec le document, l'organisme, la date, la page et le lien source. L'interface affiche « Information non trouvée dans le corpus » si aucun passage ne dépasse le seuil actuel. Les deux PDF scannés attendent un OCR. La qualité de la recherche a été mesurée à 8/40 sur le premier jeu de questions ; ces résultats doivent être relus avant toute interprétation.
+Ouvrir ensuite `http://127.0.0.1:8765` et choisir « Documents RAG ». La recherche affiche jusqu'à cinq passages avec le document, l'organisme, la date, la page et le lien source. L'extrait mis en avant doit être vérifié dans la source avant de servir de réponse. L'interface affiche « Information non trouvée dans le corpus » si aucun passage ne dépasse le seuil actuel. Deux PDF sont indexés par OCR, dont un texte juridique en arabe. Les passages OCR demandent une vérification visuelle. Le rappel@5 du jeu de développement est de 14/40 ; les 40 références nécessitent une relecture indépendante et le test final doit utiliser de nouvelles questions.

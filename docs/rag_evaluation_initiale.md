@@ -6,11 +6,22 @@ Le premier passage de `python -m scripts.evaluate_rag evaluate` retrouve la page
 
 Les 40 questions ont servi au premier diagnostic. Pour préserver une évaluation finale, préparer un autre jeu de développement pour les modifications du moteur et réserver une nouvelle série de 40 questions, rédigées et vérifiées par les membres, à la mesure finale. Les 20 questions de `data/rag_review.csv` attendent des réponses sourcées et deux jugements de fidélité indépendants. Aucun taux de fidélité n'est disponible.
 
-Les PDF URB-005 et URB-006 sont des scans. Le poste ne dispose pas actuellement d'un moteur OCR local, ils restent absents de l'index des passages.
+Les PDF URB-005 et URB-006 sont des scans. Ils étaient absents de l'index lors de la première mesure.
 ## Itération de recherche du jeu de développement
 
 Les 40 questions préparées par l'assistant sont utilisées uniquement pour le développement. Le premier moteur retrouvait la page attendue pour 8 questions sur 40. Après filtrage des mots courants, ajout d'un lexique français/anglais de télédétection et prise en compte du titre du document, le rappel@5 atteint 13 questions sur 40 (32,5 %). Voir `data/rag_development_results.json`.
 
 Ce résultat reste inférieur à la cible de 80 %. Les références de ce jeu doivent être relues par le groupe. Un nouveau jeu de 40 questions, indépendant des réglages, est requis pour la mesure finale.
 
-La commande `python -m src.rag.search build --ocr` active l'OCR des pages sans texte lorsque Tesseract et les langues française et anglaise sont installés. Le poste actuel ne dispose pas de Tesseract ; la commande s'arrête avant de remplacer l'index existant. L'index courant contient donc toujours les 28 PDF à texte natif.
+La commande `python -m src.rag.search build --ocr` active RapidOCR sur les deux scans après installation des dépendances de `requirements.txt`.
+## Nouvelle itération OCR et réponses
+
+L'inspection visuelle des PDF a montré que URB-005 est en arabe. Sa langue a été corrigée dans l'inventaire. URB-006 est en français. Un moteur RapidOCR local a extrait les deux scans. L'index comprend maintenant 30 documents et 6 974 passages. L'OCR arabe comporte des erreurs de caractères ; vérifier toute citation par rapport à la page d'origine.
+
+Le RAG propose un extrait et sa référence en français. Cet extrait peut être seulement lié au sujet sans répondre à la question. Les extraits en anglais ou en arabe restent dans la langue d'origine. Les 20 brouillons sont dans `data/rag_review.csv`, avec les deux avis de fidélité encore vides. Ils ne sont pas approuvés.
+
+Le rappel@5 sur les 40 questions de développement est maintenant 14/40 (35 %). Le score final exige un nouveau jeu indépendant, dont le modèle vierge est `data/rag_final_questions.csv`. Le script `python -m scripts.evaluate_rag review` refuse de calculer la fidélité tant que les deux avis ne sont pas renseignés.
+
+Les 26 questions manquées sont listées dans `data/rag_development_audit.csv` pour une vérification humaine de la page attendue. Par exemple, la question Q02 indique la page 53, alors que l'index retrouve la liste des bandes à 20 m à la page 52 du manuel. Le taux de 35 % dépend donc aussi de la qualité des références du jeu de développement. Aucune correction automatique des références n'a été faite.
+
+Pour la mesure finale, les membres remplissent les 40 questions, documents et pages vérifiés de `data/rag_final_questions.csv`, puis lancent `python -m scripts.evaluate_rag evaluate --questions data/rag_final_questions.csv`. Deux membres lisent indépendamment l'extrait et la source de chaque ligne de `data/rag_review.csv`, remplissent les colonnes `reviewer_1_faithful` et `reviewer_2_faithful` avec `oui` ou `non`, puis lancent `python -m scripts.evaluate_rag review`.

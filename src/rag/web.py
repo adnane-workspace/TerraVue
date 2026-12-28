@@ -7,7 +7,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
-from src.rag.search import INDEX, ROOT, search
+from src.rag.answer import answer
+from src.rag.search import INDEX, ROOT
 
 ALLOWED_DIRS = ("presentation", "results", "data/external/maroc50/tiles", "data/raw/eurosat")
 ALLOWED_FILES = {"TerraVue.html"}
@@ -39,11 +40,11 @@ class TerraVueHandler(SimpleHTTPRequestHandler):
                 self._json(503, {"error": "Index documentaire absent. Lancez python -m src.rag.search build."})
                 return
             try:
-                passages = search(question)
+                result = answer(question)
             except (OSError, ValueError) as exc:
                 self._json(500, {"error": f"Recherche indisponible : {exc}"})
                 return
-            self._json(200, {"passages": passages, "message": "" if passages else "Information non trouvée dans le corpus."})
+            self._json(200, {**result, "message": "" if result["passages"] else result["answer"]})
             return
 
         relative = unquote(parsed.path).lstrip("/") or "TerraVue.html"

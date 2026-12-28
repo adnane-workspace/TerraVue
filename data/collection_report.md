@@ -152,6 +152,8 @@ Deux textes réglementaires issus du portail de l'Agence Urbaine de Casablanca s
 
 ## 10. Recommandations avant l'indexation RAG (Python natif · BGE-M3 · pgvector · Ollama/Qwen)
 
+**Mise à jour après l'indexation :** les 30 PDF sont indexés, dont `URB-005` (arabe) et `URB-006` (français) par RapidOCR. Les recommandations ci-dessous décrivent le plan initial de collecte et ne constituent pas l'état actuel de l'index.
+
 1. **Filtrer sur `status == "validated"` pour le premier prototype Semaine 4 :** Les **28 PDF natifs** (`2 308` pages) sont immédiatement extractibles page par page avec `pymupdf` sans aucun prétraitement OCR.
 2. **Traiter `URB-005` et `URB-006` séparément (optionnel) :** Appliquer un OCR français (`Tesseract` / `ocrmypdf` vers un répertoire dérivé, sans modifier les PDF originaux) si l'on souhaite aussi indexer ces 19 pages scannées.
 3. **Conserver les métadonnées de citation à chaque chunk :** Propager systématiquement `(id, title, organization, publication_date, language, page_number, section_title, source_url)` dans PostgreSQL (`pgvector`) afin de satisfaire l'exigence **F7** (citation obligatoire du document, de sa date et de la page/section).

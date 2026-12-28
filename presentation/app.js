@@ -1056,17 +1056,20 @@ function ragView() {
       <label for="rag-question">Votre question</label>
       <div class="rag-controls"><input id="rag-question" name="question" maxlength="500" required placeholder="Quelle est la résolution spatiale de Sentinel-2 ?"><button class="btn" type="submit">Rechercher</button></div>
     </form>
-    <div id="rag-status" class="activeInfo" role="status">La recherche couvre 28 documents indexés. Les deux PDF scannés attendent un OCR.</div>
+    <div id="rag-status" class="activeInfo" role="status">La recherche couvre 30 documents indexés, dont deux par OCR. Vérifiez toujours les passages OCR.</div>
+    <div id="rag-answer" class="panel rag-hit" hidden></div>
     <div id="rag-results" class="rag-results"></div>`;
 
   const form = view.querySelector("#rag-form");
   const status = view.querySelector("#rag-status");
+  const answerBox = view.querySelector("#rag-answer");
   const results = view.querySelector("#rag-results");
   form.onsubmit = async (event) => {
     event.preventDefault();
     const question = form.elements.question.value.trim();
     if (!question) return;
     status.textContent = "Recherche en cours…";
+    answerBox.hidden = true;
     results.replaceChildren();
     try {
       const response = await fetch(`/api/rag/search?q=${encodeURIComponent(question)}`);
@@ -1076,6 +1079,8 @@ function ragView() {
         status.textContent = payload.message;
         return;
       }
+      answerBox.innerHTML = `<span class="tag">Extrait retrouvé</span><p>${esc(payload.answer)}</p>`;
+      answerBox.hidden = false;
       status.textContent = `${payload.passages.length} passage${payload.passages.length > 1 ? "s" : ""} retrouvé${payload.passages.length > 1 ? "s" : ""}. Vérifiez la source avant de conclure.`;
       results.innerHTML = payload.passages.map((hit) => {
         const source = new URL(hit.source_url);

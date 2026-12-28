@@ -5,7 +5,7 @@ import argparse
 import csv
 import json
 import re
-import shutil
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -80,13 +80,26 @@ def build_index(
     output: Path = INDEX,
     ocr: bool = False,
 ) -> dict:
-    if ocr and shutil.which("tesseract") is None:
-        raise RuntimeError("Tesseract OCR est requis pour lire les PDF scannés.")
+    engines = None
+    if ocr:
+        try:
+            from rapidocr import LangRec, ModelType, OCRVersion, RapidOCR
+        except ImportError as exc:
+            raise RuntimeError("Installer rapidocr[rtl] et onnxruntime pour l'OCR.") from exc
+        engines = {
+            "ar": RapidOCR(params={"Rec.lang_type": LangRec.ARABIC,
+                                   "Rec.ocr_version": OCRVersion.PPOCRV5,
+                                   "Rec.model_type": ModelType.MOBILE}),
+            "fr": RapidOCR(params={"Rec.lang_type": LangRec.LATIN,
+                                   "Rec.ocr_version": OCRVersion.PPOCRV4,
+                                   "Rec.model_type": ModelType.MOBILE}),
+        }
     output.parent.mkdir(parents=True, exist_ok=True)
     count = 0
     documents = 0
     skipped = []
-    with inventory.open(encoding="utf-8-sig", newline="") as source, output.open("w", encoding="utf-8") as target:
+    temporary = output.with_suffix(output.suffix + ".tmp")
+    with inventory.open(encoding="utf-8-sig", newline="") as source, temporary.open("w", encoding="utf-8") as target:
         for item in csv.DictReader(source):
             path = ROOT / item["file_path"]
             if not path.is_file():
@@ -95,8 +108,13 @@ def build_index(
             with pymupdf.open(path) as document:
                 for number, page in enumerate(document, 1):
                     page_text = page.get_text("text")
-                    if ocr and len(page_text.strip()) < 20:
-                        page_text = page.get_text(textpage=page.get_textpage_ocr(language="fra+eng"))
+                    if engines and item["status"] == "needs_ocr" and len(page_text.strip()) < 20:
+                        pixmap = page.get_pixmap(matrix=pymupdf.Matrix(2.5, 2.5), alpha=False)
+                        pixels = np.frombuffer(pixmap.samples, dtype=np.uint8).reshape(
+                            pixmap.height, pixmap.width, 3
+                        )
+                        recognized = engines[item["language"]](pixels)
+                        page_text = " ".join(recognized.txts or [])
                     for passage in chunks(page_text):
                         entry = {
                             "document_id": item["id"],
@@ -114,6 +132,8 @@ def build_index(
                 documents += 1
             else:
                 skipped.append(item["id"])
+    os.replace(temporary, output)
+    load_index.cache_clear()
     return {"documents_indexed": documents, "passages": count, "documents_without_text": skipped}
 
 
@@ -156,6 +176,9 @@ def search(question: str, index: Path = INDEX, top_k: int = 5, min_score: float 
     title_query = title_vectorizer.transform([expanded])
     title_scores = linear_kernel(title_query, title_matrix).ravel()
     scores = np.asarray(text_scores + 0.12 * title_scores)
+    # Tables of contents contain many query terms but rarely answer a question.
+    dotted_lines = np.asarray([item["text"].count("....") for item in passages])
+    scores /= 1 + 0.2 * np.maximum(dotted_lines - 1, 0)
     ranked = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)
     selected = []
     seen = set()

@@ -48,14 +48,32 @@ def evaluate(path: Path) -> dict:
     return {"recall_at_5": sum(d["hit"] for d in details) / len(details), "questions": 40, "details": details}
 
 
+def review(path: Path = REVIEW) -> dict:
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    if len(rows) != 20:
+        raise ValueError("La relecture exige 20 réponses.")
+    for row in rows:
+        if not row["answer"].strip() or not row["sources"].strip():
+            raise ValueError(f'Réponse ou source manquante pour {row["id"]}.')
+        if row["reviewer_1_faithful"] not in ("oui", "non") or row["reviewer_2_faithful"] not in ("oui", "non"):
+            raise ValueError(f'Deux avis oui/non requis pour {row["id"]}.')
+    both = sum(row["reviewer_1_faithful"] == row["reviewer_2_faithful"] == "oui" for row in rows)
+    agreement = sum(row["reviewer_1_faithful"] == row["reviewer_2_faithful"] for row in rows)
+    return {"both_faithful": both, "total": 20, "faithfulness_rate": both / 20,
+            "reviewer_agreement": agreement / 20}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=("prepare", "evaluate"))
+    parser.add_argument("action", choices=("prepare", "evaluate", "review"))
     parser.add_argument("--questions", type=Path, default=BENCHMARK)
     args = parser.parse_args()
     if args.action == "prepare":
         prepare()
         print(BENCHMARK, REVIEW)
-    else:
+    elif args.action == "evaluate":
         print(json.dumps(evaluate(args.questions), ensure_ascii=False, indent=2))
+    else:
+        print(json.dumps(review(), ensure_ascii=False, indent=2))
 

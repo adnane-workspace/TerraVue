@@ -79,6 +79,7 @@ runs/
 lightning_logs/
 
 # Generated outputs & reports
+.tools/
 outputs/
 reports_output/
 
