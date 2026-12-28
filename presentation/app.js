@@ -1054,9 +1054,9 @@ function ragView() {
     ) +
     `<form id="rag-form" class="panel rag-form">
       <label for="rag-question">Votre question</label>
-      <div class="rag-controls"><input id="rag-question" name="question" maxlength="500" required placeholder="Quelle est la résolution spatiale de Sentinel-2 ?"><button class="btn" type="submit">Rechercher</button><button class="btn secondary" id="rag-generate" type="button">Réponse LLM locale</button></div>
+      <div class="rag-controls"><input id="rag-question" name="question" maxlength="500" required placeholder="Quelle est la résolution spatiale de Sentinel-2 ?"><button class="btn" type="submit">Rechercher</button><button class="btn secondary" id="rag-generate" type="button">Réponse NVIDIA</button></div>
     </form>
-    <div id="rag-status" class="activeInfo" role="status">La recherche couvre 30 documents indexés, dont deux par OCR. Le bouton LLM nécessite Ollama et qwen3:1.7b en local. Vérifiez les passages et les réponses.</div>
+    <div id="rag-status" class="activeInfo" role="status">La recherche couvre 30 documents indexés, dont deux par OCR. La réponse NVIDIA nécessite une clé API côté serveur. Vérifiez les passages et les réponses.</div>
     <div id="rag-answer" class="panel rag-hit" hidden></div>
     <div id="rag-results" class="rag-results"></div>`;
 
@@ -1067,7 +1067,7 @@ function ragView() {
   const runRag = async (generated) => {
     const question = form.elements.question.value.trim();
     if (!question) return;
-    status.textContent = generated ? "Génération locale en cours…" : "Recherche en cours…";
+    status.textContent = generated ? "Génération NVIDIA en cours…" : "Recherche en cours…";
     answerBox.hidden = true;
     results.replaceChildren();
     try {
@@ -1083,7 +1083,9 @@ function ragView() {
         status.textContent = payload.answer;
         return;
       }
-      const label = generated ? "Réponse provisoire du LLM local" : "Extrait retrouvé";
+      const label = payload.mode === "verification_required"
+        ? "Réponse NVIDIA à vérifier"
+        : generated ? "Réponse provisoire NVIDIA" : "Extrait retrouvé";
       answerBox.innerHTML = `<span class="tag">${label}</span><p>${esc(payload.answer).replaceAll("\n", "<br>")}</p>`;
       answerBox.hidden = false;
       status.textContent = `${payload.passages.length} passage${payload.passages.length > 1 ? "s" : ""} retrouvé${payload.passages.length > 1 ? "s" : ""}. Vérifiez la source avant de conclure.`;

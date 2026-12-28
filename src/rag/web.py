@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from src.rag.answer import answer
-from src.rag.llm import LocalModelUnavailable, generate_answer
+from src.rag.llm import ModelUnavailable, generate_answer
 from src.rag.search import INDEX, ROOT
 
 ALLOWED_DIRS = ("presentation", "results", "data/external/maroc50/tiles", "data/raw/eurosat")
@@ -80,7 +80,7 @@ class TerraVueHandler(SimpleHTTPRequestHandler):
             return
         try:
             result = generate_answer(question)
-        except LocalModelUnavailable as exc:
+        except ModelUnavailable as exc:
             self._json(503, {"error": str(exc)})
             return
         self._json(200, result)

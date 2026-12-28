@@ -27,7 +27,11 @@ Un filtre rejette aussi les questions qui contiennent plusieurs termes absents d
 
 Les questions qui nomment explicitement Sentinel-2, WorldCover ou CORINE recherchent d'abord les documents de ce programme. Cette règle empêche notamment une question Sentinel-2 de remonter un document agricole seulement parce qu'il contient le terme « niveau 1C ». Le rappel sur le jeu de développement reste à 16/40.
 
-Un connecteur optionnel pour le modèle local `qwen3:1.7b` est disponible dans l'interface. Il prend les trois premiers passages et ajoute leurs métadonnées bibliographiques à une réponse provisoire. Le modèle Ollama n'est pas installé sur ce poste ; aucune qualité de réponse générée n'est encore mesurée. Le taux de fidélité du cahier des charges attend les avis indépendants des deux membres.
+Un connecteur optionnel pour le modèle NVIDIA `nvidia/nemotron-3.5-lightning-30b-a3b` est disponible dans l'interface via l'API NVIDIA. Il prend les trois premiers passages et ajoute leurs métadonnées bibliographiques à une réponse provisoire. La clé se configure dans `.env`, ignoré par Git, et n'est jamais envoyée au navigateur. Le taux de fidélité du cahier des charges attend les avis indépendants des deux membres.
+
+## Vérification réelle du connecteur NVIDIA
+
+La clé a ensuite été configurée localement et une requête réelle sur les bandes Sentinel-2 à 20 mètres a réussi en environ 20 secondes, avec les pages 51, 52 et 48 du manuel COP-001. Le modèle a répondu B8a. La page 52 contient à la fois « B8b » dans la légende de la figure 19 et « B8a » dans le texte des six bandes à 20 mètres. La réponse est donc présente dans un passage, mais le document comporte une contradiction. Le contrôle automatique signale désormais les variantes contradictoires de bande et affiche les sources pour vérification. Cet essai unique ne mesure pas la fidélité des 20 réponses demandées par le cahier des charges.
 
 Les 24 questions manquées sont listées dans `data/rag_development_audit.csv` pour une vérification humaine de la page attendue. Par exemple, la question Q02 indique la page 53, alors que l'index retrouve la liste des bandes à 20 m à la page 52 du manuel. Le taux de 40 % dépend donc aussi de la qualité des références du jeu de développement. Aucune correction automatique des références n'a été faite.
 
