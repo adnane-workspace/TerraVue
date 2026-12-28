@@ -1,0 +1,41 @@
+# Analyse bitemporelle Sentinel-2 : premier flux reproductible
+
+Le code prépare deux composites RGB Sentinel-2 L2A et leurs masques SCL sur la **même emprise de 640 × 640 m à 10 m/pixel**, puis compare les classes proposées par le ResNet18 EuroSAT. Le site par défaut est MA001 (Casablanca), déjà fixé dans le lot Maroc50. T1 reprend sa scène de mai 2024 ; la recherche T2 cible mai–juin 2025. Les liens de scènes, dates, CRS et emprise sont consignés dans `sources.json`.
+
+Depuis la racine du projet, avec Python et les dépendances installées :
+
+```powershell
+python -m scripts.prepare_bitemporal --site-id MA001 --start 2025-05-01 --end 2025-06-30 --out data/external/bitemporal/MA001
+python -m scripts.bitemporal --rgb-t1 data/external/bitemporal/MA001/t1_rgb.tif --scl-t1 data/external/bitemporal/MA001/t1_scl.tif --date-t1 2024-05-05 --rgb-t2 data/external/bitemporal/MA001/t2_rgb.tif --scl-t2 data/external/bitemporal/MA001/t2_scl.tif --date-t2 2025-05-25 --out results/bitemporal/MA001
+```
+
+Pour un autre site ou une autre période, utiliser la date T2 indiquée dans `sources.json`. La préparation refuse les scènes sans couverture complète ou avec pixels SCL invalides, nuages, ombres ou neige. L'analyse vérifie l'ordre des dates par rapport au manifeste des scènes, la grille T1, le CRS, l'échelle et les deux masques ; elle recale T2 sur T1 si nécessaire. Elle écrit les deux images, leurs cartes Grad-CAM, `analysis.json` avec Top-3, score, statut « à vérifier » et transition de classes candidate, ainsi qu'une grille `review.csv` à remplir après inspection visuelle. Elle copie aussi `sources.json` dans le dossier de résultats.
+
+Les commandes refusent d'écraser un dossier de résultats déjà rempli. Pour reproduire l'essai sans toucher à `MA001`, choisir un autre chemin avec `--out` pour chacune des deux commandes.
+
+Une différence entre classes prédites ne prouve pas un changement réel. Une même classe n'exclut pas des modifications à l'intérieur de la tuile. Le résultat requiert une vérification visuelle des deux scènes et de leurs dates ; ce flux ne produit pas de surface de changement ni de carte de transitions pixel par pixel. Le test externe Maroc50 et ses annotations restent séparés.
+
+**Premier essai réel MA001 :** scènes Sentinel-2 `S2A_29SPT_20240505_1_L2A` (5 mai 2024) et `S2B_29SPT_20250525_0_L2A` (25 mai 2025). Les deux images sont sur la grille EPSG:32629, à 10 m/pixel. ResNet18 propose « Highway » aux deux dates, avec des scores respectifs de 80,14 % et 67,87 %. Le filtre F4 indique « à vérifier » pour les deux. Le modèle ne propose donc pas de transition **entre classes prédites** sur ce site, mais aucune conclusion sur le changement réel n'est validée. Les images, cartes et métadonnées sont dans `results/bitemporal/MA001/` ; une personne doit compléter `review.csv` après comparaison visuelle.
+
+## Pilote de six secteurs
+
+Avant de consulter les cinq nouvelles prédictions, les premiers identifiants des secteurs Doukkala, Azrou, Sous-Massa, Loukkos et Haouz ont été ajoutés à MA001 dans `data/bitemporal_cohort.csv`. Chaque fenêtre T2 couvre au plus 30 jours avant et après l'anniversaire de T1. Le script `python -m scripts.run_bitemporal_cohort` reprend les sites déjà analysés et écrit `results/bitemporal/cohort_summary.csv`.
+
+| Site | Secteur | Classe T1 → T2 proposée | Transition de classes candidate |
+| --- | --- | --- | --- |
+| MA001 | Casablanca | Highway → Highway | Non |
+| MA003 | Doukkala | PermanentCrop → AnnualCrop | Oui |
+| MA004 | Azrou | PermanentCrop → PermanentCrop | Non |
+| MA006 | Sous-Massa | PermanentCrop → PermanentCrop | Non |
+| MA011 | Loukkos | AnnualCrop → AnnualCrop | Non |
+| MA021 | Haouz | PermanentCrop → PermanentCrop | Non |
+
+Les **six paires** ont été acquises et analysées. F4 signale les **12 images** comme atypiques par rapport à EuroSAT. Ce signalement empêche de traiter la transition MA003 comme une conversion confirmée. Des parcelles changent visuellement d'aspect entre les dates ; l'activité agricole, la saison et le rendu RGB peuvent expliquer une partie de ces différences. Le pilote ciblé ne représente ni les 50 sites Maroc50 ni le territoire national.
+
+La planche `results/bitemporal/planche_6_sites.png` montre les six paires. Le kit `results/bitemporal/revue_visuelle_6_sites.zip` contient les 12 images, cette planche et `annotation_visuelle.csv` **sans prédictions**. Après une lecture indépendante, remplir chaque ligne avec `oui`, `non` ou `incertain`, un indice visuel et le nom du relecteur. Puis importer la grille complétée :
+
+```powershell
+python -m scripts.import_bitemporal_review annotation_visuelle.csv
+```
+
+L'import refuse les lignes incomplètes ou les dates incompatibles et conserve l'avis dans `results/bitemporal/visual_review.csv`. À ce stade, **aucune des six paires n'a reçu cette validation visuelle**. Le résumé du modèle reste descriptif et ne mesure pas la précision de détection d'un changement réel.

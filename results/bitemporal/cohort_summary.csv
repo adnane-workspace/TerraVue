@@ -1,0 +1,7 @@
+site_id,sector,status,date_t1,date_t2,scene_t1,scene_t2,classe_t1,score_t1,a_verifier_t1,classe_t2,score_t2,a_verifier_t2,transition_candidate,human_review_required,human_review_completed,error
+MA001,Casablanca,analyzed,2024-05-05,2025-05-25,S2A_29SPT_20240505_1_L2A,S2B_29SPT_20250525_0_L2A,Highway,0.801352858543396,True,Highway,0.6786623001098633,True,False,True,False,
+MA003,Doukkala,analyzed,2024-05-05,2025-05-25,S2A_29SNS_20240505_0_L2A,S2B_29SNS_20250525_0_L2A,PermanentCrop,0.8608714938163757,True,AnnualCrop,0.986009418964386,True,True,True,False,
+MA004,Azrou,analyzed,2024-06-21,2025-07-18,S2A_30STB_20240621_0_L2A,S2A_30STB_20250718_0_L2A,PermanentCrop,0.7677151560783386,True,PermanentCrop,0.6251721382141113,True,False,True,False,
+MA006,Sous-Massa,analyzed,2024-06-19,2025-07-04,S2B_29RMP_20240619_0_L2A,S2B_29RMP_20250704_0_L2A,PermanentCrop,0.9595441818237305,True,PermanentCrop,0.9737209677696228,True,False,True,False,
+MA011,Loukkos,analyzed,2024-05-25,2025-05-25,S2A_29SQV_20240525_0_L2A,S2B_30STD_20250525_0_L2A,AnnualCrop,0.9910942912101746,True,AnnualCrop,0.971704363822937,True,False,True,False,
+MA021,Haouz,analyzed,2024-06-24,2025-07-11,S2A_29RNQ_20240624_0_L2A,S2A_29SNR_20250711_0_L2A,PermanentCrop,0.9982524514198303,True,PermanentCrop,0.9986336827278137,True,False,True,False,

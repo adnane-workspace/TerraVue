@@ -1,0 +1,30 @@
+{
+  "site_id": "MA006",
+  "sector": "Sous-Massa",
+  "t1": {
+    "scene": "S2B_29RMP_20240619_0_L2A",
+    "date": "2024-06-19T11:23:03.847000Z",
+    "rgb_source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/R/MP/2024/6/S2B_29RMP_20240619_0_L2A/TCI.tif",
+    "scl_source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/R/MP/2024/6/S2B_29RMP_20240619_0_L2A/SCL.tif"
+  },
+  "t2": {
+    "scene": "S2B_29RMP_20250704_0_L2A",
+    "date": "2025-07-04T11:23:04.927000Z",
+    "rgb_source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/R/MP/2025/7/S2B_29RMP_20250704_0_L2A/TCI.tif",
+    "scl_source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/R/MP/2025/7/S2B_29RMP_20250704_0_L2A/SCL.tif"
+  },
+  "grid": {
+    "crs": "EPSG:32629",
+    "bounds_m": [
+      462160.0,
+      3351780.0,
+      462800.0,
+      3352420.0
+    ],
+    "gsd_m": 10,
+    "size_px": [
+      64,
+      64
+    ]
+  }
+}

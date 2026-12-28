@@ -1,0 +1,95 @@
+{
+  "date_t1": "2024-06-19",
+  "date_t2": "2025-07-04",
+  "sources": {
+    "t1_rgb": {
+      "path": "data\\external\\bitemporal\\MA006\\t1_rgb.tif",
+      "sha256": "58b4f5515f7128e755df2266b4806fbff0f981ab67656c133c6a9f484a7e0e34"
+    },
+    "t1_scl": {
+      "path": "data\\external\\bitemporal\\MA006\\t1_scl.tif",
+      "sha256": "40355215c1e7c6bb2605deb0da32f6f3726d66b1748d81c34e89647d167c218b"
+    },
+    "t2_rgb": {
+      "path": "data\\external\\bitemporal\\MA006\\t2_rgb.tif",
+      "sha256": "190e400cef400da423efa55ea8a56d49cb503a774d06310bb9c61431b6f08d8e"
+    },
+    "t2_scl": {
+      "path": "data\\external\\bitemporal\\MA006\\t2_scl.tif",
+      "sha256": "a634d73bafb421cf6b66a4aef458740a55f025879e3c480854d55c5565b5bac7"
+    }
+  },
+  "scene_t1": "S2B_29RMP_20240619_0_L2A",
+  "scene_t2": "S2B_29RMP_20250704_0_L2A",
+  "grid": {
+    "crs": "EPSG:32629",
+    "transform": [
+      10.0,
+      0.0,
+      462160.0,
+      0.0,
+      -10.0,
+      3352420.0
+    ],
+    "bounds_m": [
+      462160.0,
+      3351780.0,
+      462800.0,
+      3352420.0
+    ],
+    "gsd_m": 10.0,
+    "tile_size_px": [
+      64,
+      64
+    ],
+    "footprint_km2": 0.4096
+  },
+  "t1": {
+    "classe": "PermanentCrop",
+    "confiance": 0.9595441818237305,
+    "a_verifier": true,
+    "motifs": [
+      "Aspect atypique pour EuroSAT (distance 5.28)"
+    ],
+    "top_3": [
+      {
+        "classe": "PermanentCrop",
+        "score": 0.9595441818237305
+      },
+      {
+        "classe": "HerbaceousVegetation",
+        "score": 0.03444172069430351
+      },
+      {
+        "classe": "AnnualCrop",
+        "score": 0.002022509230300784
+      }
+    ]
+  },
+  "t2": {
+    "classe": "PermanentCrop",
+    "confiance": 0.9737209677696228,
+    "a_verifier": true,
+    "motifs": [
+      "Aspect atypique pour EuroSAT (distance 5.29)"
+    ],
+    "top_3": [
+      {
+        "classe": "PermanentCrop",
+        "score": 0.9737209677696228
+      },
+      {
+        "classe": "HerbaceousVegetation",
+        "score": 0.023137375712394714
+      },
+      {
+        "classe": "AnnualCrop",
+        "score": 0.0012265195837244391
+      }
+    ]
+  },
+  "class_transition_candidate": false,
+  "transition": "Classe prédite identique : PermanentCrop",
+  "human_review_required": true,
+  "interpretation_limit": "Une différence de classes prédites est une transition candidate, pas une preuve de changement réel ni une estimation de surface. Même classe ne prouve pas l'absence de changement. Comparer les deux images, les dates et les sources."
+}

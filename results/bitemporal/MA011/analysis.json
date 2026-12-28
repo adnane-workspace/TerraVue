@@ -1,0 +1,95 @@
+{
+  "date_t1": "2024-05-25",
+  "date_t2": "2025-05-25",
+  "sources": {
+    "t1_rgb": {
+      "path": "data\\external\\bitemporal\\MA011\\t1_rgb.tif",
+      "sha256": "ba80f379614944c3bf452b92a3c38ab8d80887a4183b3355a1f0b1f301475b70"
+    },
+    "t1_scl": {
+      "path": "data\\external\\bitemporal\\MA011\\t1_scl.tif",
+      "sha256": "5af6f0b41ed2c9c765ce66deef7a63d2ca68c02eb4ea6dee1f3f1bb5ba137b83"
+    },
+    "t2_rgb": {
+      "path": "data\\external\\bitemporal\\MA011\\t2_rgb.tif",
+      "sha256": "33110653a5ae573f720c3653d7533206f23a6969e640000ff763a8757e7af5e0"
+    },
+    "t2_scl": {
+      "path": "data\\external\\bitemporal\\MA011\\t2_scl.tif",
+      "sha256": "5af6f0b41ed2c9c765ce66deef7a63d2ca68c02eb4ea6dee1f3f1bb5ba137b83"
+    }
+  },
+  "scene_t1": "S2A_29SQV_20240525_0_L2A",
+  "scene_t2": "S2B_30STD_20250525_0_L2A",
+  "grid": {
+    "crs": "EPSG:32629",
+    "transform": [
+      10.0,
+      0.0,
+      765680.0,
+      0.0,
+      -10.0,
+      3893920.0
+    ],
+    "bounds_m": [
+      765680.0,
+      3893280.0,
+      766320.0,
+      3893920.0
+    ],
+    "gsd_m": 10.0,
+    "tile_size_px": [
+      64,
+      64
+    ],
+    "footprint_km2": 0.4096
+  },
+  "t1": {
+    "classe": "AnnualCrop",
+    "confiance": 0.9910942912101746,
+    "a_verifier": true,
+    "motifs": [
+      "Aspect atypique pour EuroSAT (distance 3.93)"
+    ],
+    "top_3": [
+      {
+        "classe": "AnnualCrop",
+        "score": 0.9910942912101746
+      },
+      {
+        "classe": "PermanentCrop",
+        "score": 0.007634437642991543
+      },
+      {
+        "classe": "Highway",
+        "score": 0.0004435769224073738
+      }
+    ]
+  },
+  "t2": {
+    "classe": "AnnualCrop",
+    "confiance": 0.971704363822937,
+    "a_verifier": true,
+    "motifs": [
+      "Aspect atypique pour EuroSAT (distance 4.22)"
+    ],
+    "top_3": [
+      {
+        "classe": "AnnualCrop",
+        "score": 0.971704363822937
+      },
+      {
+        "classe": "PermanentCrop",
+        "score": 0.01569913700222969
+      },
+      {
+        "classe": "Highway",
+        "score": 0.006112369708716869
+      }
+    ]
+  },
+  "class_transition_candidate": false,
+  "transition": "Classe prédite identique : AnnualCrop",
+  "human_review_required": true,
+  "interpretation_limit": "Une différence de classes prédites est une transition candidate, pas une preuve de changement réel ni une estimation de surface. Même classe ne prouve pas l'absence de changement. Comparer les deux images, les dates et les sources."
+}

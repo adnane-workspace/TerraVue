@@ -1,0 +1,95 @@
+{
+  "date_t1": "2024-06-24",
+  "date_t2": "2025-07-11",
+  "sources": {
+    "t1_rgb": {
+      "path": "data\\external\\bitemporal\\MA021\\t1_rgb.tif",
+      "sha256": "a17167d106998703a85595b7f85039a64f16be4895ef4bfebc8baf852a8b9129"
+    },
+    "t1_scl": {
+      "path": "data\\external\\bitemporal\\MA021\\t1_scl.tif",
+      "sha256": "7d386f4da14e40368e40f615bf9ad93b0b81f96ecc9eb3556d3da4281fad0953"
+    },
+    "t2_rgb": {
+      "path": "data\\external\\bitemporal\\MA021\\t2_rgb.tif",
+      "sha256": "d29b82b5fffafc43096dafe55f67206e0c66fc3d111245ba8f4a2161f23f395a"
+    },
+    "t2_scl": {
+      "path": "data\\external\\bitemporal\\MA021\\t2_scl.tif",
+      "sha256": "71f81cfe95c3857cb5e52bf07b426ff5584eb580cd22b8a952f2c224435930a4"
+    }
+  },
+  "scene_t1": "S2A_29RNQ_20240624_0_L2A",
+  "scene_t2": "S2A_29SNR_20250711_0_L2A",
+  "grid": {
+    "crs": "EPSG:32629",
+    "transform": [
+      10.0,
+      0.0,
+      576520.0,
+      0.0,
+      -10.0,
+      3494500.0
+    ],
+    "bounds_m": [
+      576520.0,
+      3493860.0,
+      577160.0,
+      3494500.0
+    ],
+    "gsd_m": 10.0,
+    "tile_size_px": [
+      64,
+      64
+    ],
+    "footprint_km2": 0.4096
+  },
+  "t1": {
+    "classe": "PermanentCrop",
+    "confiance": 0.9982524514198303,
+    "a_verifier": true,
+    "motifs": [
+      "Aspect atypique pour EuroSAT (distance 4.28)"
+    ],
+    "top_3": [
+      {
+        "classe": "PermanentCrop",
+        "score": 0.9982524514198303
+      },
+      {
+        "classe": "Pasture",
+        "score": 0.0007688360055908561
+      },
+      {
+        "classe": "Industrial",
+        "score": 0.00048359579523094
+      }
+    ]
+  },
+  "t2": {
+    "classe": "PermanentCrop",
+    "confiance": 0.9986336827278137,
+    "a_verifier": true,
+    "motifs": [
+      "Aspect atypique pour EuroSAT (distance 4.23)"
+    ],
+    "top_3": [
+      {
+        "classe": "PermanentCrop",
+        "score": 0.9986336827278137
+      },
+      {
+        "classe": "Pasture",
+        "score": 0.0006679902435280383
+      },
+      {
+        "classe": "Industrial",
+        "score": 0.00042695837328210473
+      }
+    ]
+  },
+  "class_transition_candidate": false,
+  "transition": "Classe prédite identique : PermanentCrop",
+  "human_review_required": true,
+  "interpretation_limit": "Une différence de classes prédites est une transition candidate, pas une preuve de changement réel ni une estimation de surface. Même classe ne prouve pas l'absence de changement. Comparer les deux images, les dates et les sources."
+}

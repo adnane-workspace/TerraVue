@@ -209,3 +209,7 @@ Pour relire les références manquées, ouvrir `data/rag_reference_review.csv`. 
 La préanalyse des 24 références est dans `data/rag_reference_assistant_triage.csv`. Après vérification humaine des pages proposées, `python -m scripts.finalize_rag_reference_triage` prépare une copie du jeu de développement avec ces corrections, en conservant l'original.
 
 Les 20 réponses générées pour la double relecture sont dans `data/rag_nvidia_review.csv`. Après deux avis `oui` ou `non` indépendants pour chaque ligne, lancer `python -m scripts.evaluate_rag review --review-file data/rag_nvidia_review.csv`. Aucun taux de fidélité n'est annoncé avant cette étape.
+
+## Analyse entre deux dates
+
+Le flux Sentinel-2 T1/T2 prépare deux composites RGB et masques SCL sur une même emprise, vérifie leur qualité et compare les prédictions ResNet18 avec Top-3 et Grad-CAM. Un pilote fixé à l'avance couvre maintenant six secteurs marocains : une transition de classes candidate à MA003 et cinq paires sans transition de classes prédite. F4 signale les 12 images ; la vérification visuelle indépendante reste à faire. Voir [`docs/analyse_bitemporelle.md`](docs/analyse_bitemporelle.md) pour les résultats, le kit de relecture et les limites d'interprétation.

@@ -1,0 +1,30 @@
+{
+  "site_id": "MA011",
+  "sector": "Loukkos",
+  "t1": {
+    "scene": "S2A_29SQV_20240525_0_L2A",
+    "date": "2024-05-25T11:21:24.496000Z",
+    "rgb_source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/S/QV/2024/5/S2A_29SQV_20240525_0_L2A/TCI.tif",
+    "scl_source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/29/S/QV/2024/5/S2A_29SQV_20240525_0_L2A/SCL.tif"
+  },
+  "t2": {
+    "scene": "S2B_30STD_20250525_0_L2A",
+    "date": "2025-05-25T11:21:38.158000Z",
+    "rgb_source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/S/TD/2025/5/S2B_30STD_20250525_0_L2A/TCI.tif",
+    "scl_source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/S/TD/2025/5/S2B_30STD_20250525_0_L2A/SCL.tif"
+  },
+  "grid": {
+    "crs": "EPSG:32629",
+    "bounds_m": [
+      765680.0,
+      3893280.0,
+      766320.0,
+      3893920.0
+    ],
+    "gsd_m": 10,
+    "size_px": [
+      64,
+      64
+    ]
+  }
+}

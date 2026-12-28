@@ -1,0 +1,95 @@
+{
+  "date_t1": "2024-05-05",
+  "date_t2": "2025-05-25",
+  "sources": {
+    "t1_rgb": {
+      "path": "data\\external\\bitemporal\\MA001\\t1_rgb.tif",
+      "sha256": "2262000721d6a5ec1fe9b894fbab1c233deedafa240c4062608af37126f08dcf"
+    },
+    "t1_scl": {
+      "path": "data\\external\\bitemporal\\MA001\\t1_scl.tif",
+      "sha256": "024b5cce509e01d7ebdb12ff17ed4b49d9ee1dbfaaf50f81ff8c9cb036055191"
+    },
+    "t2_rgb": {
+      "path": "data\\external\\bitemporal\\MA001\\t2_rgb.tif",
+      "sha256": "fd2634362f848a58a17489c3f480f5dd375bf2eac9a8fb07d99e7515bf479438"
+    },
+    "t2_scl": {
+      "path": "data\\external\\bitemporal\\MA001\\t2_scl.tif",
+      "sha256": "7991ab77a3e1ba0702da4e5563c292a85308194df65e21e8992990ded929fcaa"
+    }
+  },
+  "scene_t1": "S2A_29SPT_20240505_1_L2A",
+  "scene_t2": "S2B_29SPT_20250525_0_L2A",
+  "grid": {
+    "crs": "EPSG:32629",
+    "transform": [
+      10.0,
+      0.0,
+      630520.0,
+      0.0,
+      -10.0,
+      3716800.0
+    ],
+    "bounds_m": [
+      630520.0,
+      3716160.0,
+      631160.0,
+      3716800.0
+    ],
+    "gsd_m": 10.0,
+    "tile_size_px": [
+      64,
+      64
+    ],
+    "footprint_km2": 0.4096
+  },
+  "t1": {
+    "classe": "Highway",
+    "confiance": 0.801352858543396,
+    "a_verifier": true,
+    "motifs": [
+      "Aspect atypique pour EuroSAT (distance 3.78)"
+    ],
+    "top_3": [
+      {
+        "classe": "Highway",
+        "score": 0.801352858543396
+      },
+      {
+        "classe": "Residential",
+        "score": 0.14307288825511932
+      },
+      {
+        "classe": "Industrial",
+        "score": 0.04332529008388519
+      }
+    ]
+  },
+  "t2": {
+    "classe": "Highway",
+    "confiance": 0.6786623001098633,
+    "a_verifier": true,
+    "motifs": [
+      "Aspect atypique pour EuroSAT (distance 3.22)"
+    ],
+    "top_3": [
+      {
+        "classe": "Highway",
+        "score": 0.6786623001098633
+      },
+      {
+        "classe": "Industrial",
+        "score": 0.17387527227401733
+      },
+      {
+        "classe": "Residential",
+        "score": 0.11973333358764648
+      }
+    ]
+  },
+  "class_transition_candidate": false,
+  "transition": "Classe prédite identique : Highway",
+  "human_review_required": true,
+  "interpretation_limit": "Une différence de classes prédites est une transition candidate, pas une preuve de changement réel ni une estimation de surface. Même classe ne prouve pas l'absence de changement. Comparer les deux images, les dates et les sources."
+}
