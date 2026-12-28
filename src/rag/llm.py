@@ -30,10 +30,10 @@ class ModelUnavailable(RuntimeError):
     """The NVIDIA API key or remote model is not ready."""
 
 
-def generate_answer(question: str) -> dict:
+def generate_answer(question: str, passages: list[dict] | None = None) -> dict:
     """Generate a provisional answer and attach immutable source metadata."""
     load_dotenv(ROOT / ".env", override=False)
-    passages = search(question, top_k=3)
+    passages = search(question, top_k=3) if passages is None else passages[:3]
     if not passages:
         return {"answer": NOT_FOUND, "sources": [], "passages": [], "mode": "nvidia"}
 
@@ -96,7 +96,7 @@ def generate_answer(question: str) -> dict:
     if not generated:
         raise ModelUnavailable("Le modèle NVIDIA a renvoyé une réponse vide.")
     if "information non trouvée dans le corpus" in generated.lower():
-        return {"answer": NOT_FOUND, "sources": [], "passages": passages, "mode": "nvidia"}
+        return {"answer": NOT_FOUND, "sources": sources, "passages": passages, "mode": "nvidia"}
     # The model does not get to choose or invent bibliographic references.
     generated = re.sub(r"\[S\d+\]", "", generated).strip()
     citations = " ; ".join(

@@ -50,6 +50,20 @@ def test_absent_passage_does_not_call_model(monkeypatch):
     assert llm.generate_answer("hors corpus")["answer"] == llm.NOT_FOUND
 
 
+def test_model_abstention_keeps_consulted_sources_for_review(monkeypatch):
+    monkeypatch.setattr(llm, "search", lambda question, top_k: [passage()])
+    monkeypatch.setenv("NVIDIA_API_KEY", "test-secret")
+    monkeypatch.setattr(
+        llm, "urlopen",
+        lambda *args, **kwargs: io.BytesIO(json.dumps({
+            "choices": [{"message": {"content": llm.NOT_FOUND}}]
+        }).encode()),
+    )
+    result = llm.generate_answer("question")
+    assert result["answer"] == llm.NOT_FOUND
+    assert result["sources"][0]["document_id"] == "COP-001"
+
+
 def test_nvidia_api_failure_is_explicit(monkeypatch):
     monkeypatch.setattr(llm, "search", lambda question, top_k: [passage()])
     monkeypatch.setenv("NVIDIA_API_KEY", "test-secret")

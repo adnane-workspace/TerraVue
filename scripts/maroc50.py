@@ -23,6 +23,10 @@ CLASSES = list(EUROSAT_CLASSES)
 OPTIONS = CLASSES + ["Indetermine", "HorsTaxonomie"]
 GUIDE = """# Annotation indépendante des tuiles marocaines
 
+Extraire tout le ZIP, puis ouvrir annotation.html pour remplir la grille dans un navigateur.
+Le bouton d'export produit annotation_membre_N.csv compatible avec la commande evaluate.
+Le CSV vierge fourni peut aussi être rempli directement dans un tableur.
+
 Observer l’image à sa résolution native ou agrandie. Une tuile représente 640 × 640 m.
 Pour chaque ID, saisir la classe dominante et un indice visuel dans la colonne note.
 Chaque membre travaille seul avant de comparer les deux grilles, sans consulter les prédictions.
@@ -75,8 +79,10 @@ def prepare():
     for member in (1,2):
         form=meta[["id"]].assign(classe="",note="")
         form=form.sample(frac=1,random_state=member)
+        html=(Path("presentation")/"maroc_annotation.html").read_text(encoding="utf-8")
         with ZipFile(OUT/f"membre_{member}.zip","w",ZIP_DEFLATED) as z:
             z.writestr(f"annotation_membre_{member}.csv",form.to_csv(index=False))
+            z.writestr("annotation.html",html.replace("__MEMBER__",str(member)))
             z.writestr("guide.md",GUIDE)
             z.write(OUT/"planche.png","planche.png")
             for tile in meta.id:

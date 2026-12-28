@@ -6,7 +6,7 @@ Les données contiennent des observations Copernicus Sentinel-2 de 2024. Le cata
 
 ## Double lecture
 
-Distribuer séparément les ZIP membre_1 et membre_2. Chaque personne complète son CSV, en conservant l’identifiant et en motivant les cas ambigus. Conserver les prédictions réservées à part jusqu’à la clôture des annotations. Après retour des deux grilles, lancer depuis la racine du projet avec l’environnement activé :
+Distribuer séparément les ZIP membre_1 et membre_2. Chaque personne extrait son ZIP, ouvre `annotation.html` dans un navigateur et remplit les 50 classes et notes. Le bouton **Exporter mon CSV** fournit `annotation_membre_N.csv` ; le CSV vierge peut aussi être rempli dans un tableur. L’interface hors ligne n’affiche aucune prédiction. Exporter régulièrement le CSV pour sauvegarder la saisie. Conserver les prédictions réservées à part jusqu’à la clôture des annotations. Après retour des deux grilles, lancer depuis la racine du projet avec l’environnement activé :
 
 ```powershell
 python -m scripts.maroc50 evaluate annotation_membre_1.csv annotation_membre_2.csv
