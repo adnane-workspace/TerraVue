@@ -5,16 +5,55 @@ import argparse
 import csv
 import json
 import re
+import shutil
 from functools import lru_cache
 from pathlib import Path
 
 import pymupdf
+import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import linear_kernel
 
 ROOT = Path(__file__).resolve().parents[2]
 INDEX = ROOT / "data" / "processed" / "rag_passages.jsonl"
 TOKEN = re.compile(r"\w+", re.UNICODE)
+TRANSLATIONS = {
+    "résolution spatiale": "spatial resolution",
+    "bandes": "spectral bands",
+    "nuages": "clouds",
+    "ombres": "shadows",
+    "occupation du sol": "land cover",
+    "surface": "area",
+    "estimation": "estimation",
+    "échantillon": "sample",
+    "stratifié": "stratified",
+    "données de référence": "reference data",
+    "matrice de confusion": "confusion matrix error matrix",
+    "incertitude": "uncertainty confidence interval",
+    "revisite": "revisit",
+    "vapeur d'eau": "water vapour",
+    "aérosols": "aerosol optical thickness",
+    "correction atmosphérique": "atmospheric correction",
+    "classification de scène": "scene classification",
+    "cartographiés": "mapping",
+    "changements": "changes",
+    "unité cartographique minimale": "minimum mapping unit",
+    "classes": "classes",
+    "capteurs": "sensors",
+    "forêt": "forest",
+    "déforestation": "deforestation",
+    "boisement": "afforestation",
+    "plantées": "planted",
+    "carbone": "carbon",
+}
+QUESTION_STOPWORDS = {
+    "quel", "quelle", "quelles", "quels", "comment", "combien", "pourquoi", "quoi",
+    "est", "sont", "dans", "avec", "pour", "par", "une", "des", "les", "leur",
+    "leurs", "son", "ses", "que", "qui", "aux", "sur", "selon", "entre", "dont",
+    "plus", "cette", "ces", "elle", "ils", "elles", "être", "avoir", "fait",
+    "faites", "fait-il", "t-il", "de", "du", "la", "le", "un", "en", "à", "d",
+    "l", "se", "il", "il", "et", "ou", "au", "été",
+}
 
 
 def chunks(text: str, limit: int = 900) -> list[str]:
@@ -36,7 +75,13 @@ def chunks(text: str, limit: int = 900) -> list[str]:
     return result
 
 
-def build_index(inventory: Path = ROOT / "data" / "inventory.csv", output: Path = INDEX) -> dict:
+def build_index(
+    inventory: Path = ROOT / "data" / "inventory.csv",
+    output: Path = INDEX,
+    ocr: bool = False,
+) -> dict:
+    if ocr and shutil.which("tesseract") is None:
+        raise RuntimeError("Tesseract OCR est requis pour lire les PDF scannés.")
     output.parent.mkdir(parents=True, exist_ok=True)
     count = 0
     documents = 0
@@ -49,7 +94,10 @@ def build_index(inventory: Path = ROOT / "data" / "inventory.csv", output: Path 
             doc_count = 0
             with pymupdf.open(path) as document:
                 for number, page in enumerate(document, 1):
-                    for passage in chunks(page.get_text("text")):
+                    page_text = page.get_text("text")
+                    if ocr and len(page_text.strip()) < 20:
+                        page_text = page.get_text(textpage=page.get_textpage_ocr(language="fra+eng"))
+                    for passage in chunks(page_text):
                         entry = {
                             "document_id": item["id"],
                             "title": item["title"],
@@ -75,31 +123,39 @@ def load_index(path: str, modified: int):
     with Path(path).open(encoding="utf-8") as source:
         passages = [json.loads(line) for line in source]
     if not passages:
-        return [], None, None
+        return [], None, None, None, None
     vectorizer = TfidfVectorizer(strip_accents="unicode", lowercase=True, ngram_range=(1, 2),
-                                 min_df=2, max_df=0.9, max_features=100000)
+                                 min_df=2, max_df=0.9, max_features=100000, sublinear_tf=True)
     matrix = vectorizer.fit_transform([item["text"] for item in passages])
-    return passages, vectorizer, matrix
+    title_vectorizer = TfidfVectorizer(strip_accents="unicode", lowercase=True, ngram_range=(1, 2))
+    titles = [item["title"] for item in passages]
+    title_matrix = title_vectorizer.fit_transform(titles)
+    return passages, vectorizer, matrix, title_vectorizer, title_matrix
+
+
+def expand_question(question: str) -> str:
+    original = question.lower()
+    terms = [word for word in TOKEN.findall(original) if word not in QUESTION_STOPWORDS]
+    for french, english in TRANSLATIONS.items():
+        if french in original:
+            terms.extend(TOKEN.findall(english))
+    if "mètres" in original or "mètre" in original:
+        terms.extend(("metre", "resolution"))
+    return " ".join(terms)
 def search(question: str, index: Path = INDEX, top_k: int = 5, min_score: float = 0.10) -> list[dict]:
     if not question.strip():
         raise ValueError("La question est vide.")
-    passages, vectorizer, matrix = load_index(str(index.resolve()), index.stat().st_mtime_ns)
+    passages, vectorizer, matrix, title_vectorizer, title_matrix = load_index(
+        str(index.resolve()), index.stat().st_mtime_ns
+    )
     if not passages:
         return []
-    translations = {
-        "résolution spatiale": "spatial resolution",
-        "bandes": "bands",
-        "nuages": "clouds",
-        "occupation du sol": "land cover",
-        "classification": "classification",
-        "surface": "area",
-    }
-    expanded = question.lower()
-    for french, english in translations.items():
-        if french in expanded:
-            expanded += " " + english
+    expanded = expand_question(question)
     query = vectorizer.transform([expanded])
-    scores = linear_kernel(query, matrix).ravel()
+    text_scores = linear_kernel(query, matrix).ravel()
+    title_query = title_vectorizer.transform([expanded])
+    title_scores = linear_kernel(title_query, title_matrix).ravel()
+    scores = np.asarray(text_scores + 0.12 * title_scores)
     ranked = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)
     selected = []
     seen = set()
@@ -118,12 +174,13 @@ def search(question: str, index: Path = INDEX, top_k: int = 5, min_score: float 
 def main() -> None:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="action", required=True)
-    sub.add_parser("build")
+    build = sub.add_parser("build")
+    build.add_argument("--ocr", action="store_true")
     query = sub.add_parser("search")
     query.add_argument("question")
     args = parser.parse_args()
     if args.action == "build":
-        print(json.dumps(build_index(), ensure_ascii=False))
+        print(json.dumps(build_index(ocr=args.ocr), ensure_ascii=False))
     else:
         hits = search(args.question)
         if not hits:
@@ -138,6 +195,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-
-
