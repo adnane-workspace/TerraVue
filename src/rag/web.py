@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from src.rag.answer import answer
+from src.rag.llm import LocalModelUnavailable, generate_answer
 from src.rag.search import INDEX, ROOT
 
 ALLOWED_DIRS = ("presentation", "results", "data/external/maroc50/tiles", "data/raw/eurosat")
@@ -58,6 +59,31 @@ class TerraVueHandler(SimpleHTTPRequestHandler):
             return
         self.path = "/" + relative
         super().do_GET()
+
+    def do_POST(self) -> None:
+        if urlsplit(self.path).path != "/api/rag/answer":
+            self.send_error(404, "Ressource introuvable")
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if length < 1 or length > 4096:
+                raise ValueError("Taille de requête invalide.")
+            payload = json.loads(self.rfile.read(length))
+            question = payload["question"].strip()
+            if not question or len(question) > 500:
+                raise ValueError("Saisissez une question de 1 à 500 caractères.")
+        except (ValueError, KeyError, TypeError, AttributeError):
+            self._json(400, {"error": "Saisissez une question de 1 à 500 caractères."})
+            return
+        if not INDEX.is_file():
+            self._json(503, {"error": "Index documentaire absent."})
+            return
+        try:
+            result = generate_answer(question)
+        except LocalModelUnavailable as exc:
+            self._json(503, {"error": str(exc)})
+            return
+        self._json(200, result)
 
 
 def serve(host: str = "127.0.0.1", port: int = 8765) -> None:

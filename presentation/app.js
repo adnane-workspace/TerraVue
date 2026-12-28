@@ -1054,9 +1054,9 @@ function ragView() {
     ) +
     `<form id="rag-form" class="panel rag-form">
       <label for="rag-question">Votre question</label>
-      <div class="rag-controls"><input id="rag-question" name="question" maxlength="500" required placeholder="Quelle est la résolution spatiale de Sentinel-2 ?"><button class="btn" type="submit">Rechercher</button></div>
+      <div class="rag-controls"><input id="rag-question" name="question" maxlength="500" required placeholder="Quelle est la résolution spatiale de Sentinel-2 ?"><button class="btn" type="submit">Rechercher</button><button class="btn secondary" id="rag-generate" type="button">Réponse LLM locale</button></div>
     </form>
-    <div id="rag-status" class="activeInfo" role="status">La recherche couvre 30 documents indexés, dont deux par OCR. Vérifiez toujours les passages OCR.</div>
+    <div id="rag-status" class="activeInfo" role="status">La recherche couvre 30 documents indexés, dont deux par OCR. Le bouton LLM nécessite Ollama et qwen3:1.7b en local. Vérifiez les passages et les réponses.</div>
     <div id="rag-answer" class="panel rag-hit" hidden></div>
     <div id="rag-results" class="rag-results"></div>`;
 
@@ -1064,22 +1064,27 @@ function ragView() {
   const status = view.querySelector("#rag-status");
   const answerBox = view.querySelector("#rag-answer");
   const results = view.querySelector("#rag-results");
-  form.onsubmit = async (event) => {
-    event.preventDefault();
+  const runRag = async (generated) => {
     const question = form.elements.question.value.trim();
     if (!question) return;
-    status.textContent = "Recherche en cours…";
+    status.textContent = generated ? "Génération locale en cours…" : "Recherche en cours…";
     answerBox.hidden = true;
     results.replaceChildren();
     try {
-      const response = await fetch(`/api/rag/search?q=${encodeURIComponent(question)}`);
+      const response = generated
+        ? await fetch("/api/rag/answer", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question })
+          })
+        : await fetch(`/api/rag/search?q=${encodeURIComponent(question)}`);
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Recherche indisponible.");
       if (!payload.passages.length) {
-        status.textContent = payload.message;
+        status.textContent = payload.answer;
         return;
       }
-      answerBox.innerHTML = `<span class="tag">Extrait retrouvé</span><p>${esc(payload.answer)}</p>`;
+      const label = generated ? "Réponse provisoire du LLM local" : "Extrait retrouvé";
+      answerBox.innerHTML = `<span class="tag">${label}</span><p>${esc(payload.answer).replaceAll("\n", "<br>")}</p>`;
       answerBox.hidden = false;
       status.textContent = `${payload.passages.length} passage${payload.passages.length > 1 ? "s" : ""} retrouvé${payload.passages.length > 1 ? "s" : ""}. Vérifiez la source avant de conclure.`;
       results.innerHTML = payload.passages.map((hit) => {
@@ -1093,6 +1098,8 @@ function ragView() {
         : error.message;
     }
   };
+  form.onsubmit = (event) => { event.preventDefault(); runRag(false); };
+  view.querySelector("#rag-generate").onclick = () => runRag(true);
 }
 
 function render() {
