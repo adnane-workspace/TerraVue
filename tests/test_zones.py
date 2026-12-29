@@ -14,7 +14,7 @@ from src.geospatial.zones import _digest, summarize_zone
 def _tile(root: Path, site: str, row: int, col: int, *, uncertain: bool,
           t1_class: str = "AnnualCrop", t2_class: str = "Forest") -> Path:
     folder = root / site
-    folder.mkdir()
+    folder.mkdir(parents=True)
     left, top = 500000 + 640 * col, 3701280 - 640 * row
     sources = {}
     for label in ("t1_rgb", "t2_rgb", "t1_scl", "t2_scl"):

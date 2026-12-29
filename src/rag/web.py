@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from src.agent.core import TerraVueAgent
+from src.agent.corrections import record_correction
 from src.nlp.lora_extractor import LoRAExtractor
 from src.rag.answer import answer
 from src.rag.llm import ModelUnavailable, generate_answer
@@ -79,8 +80,22 @@ class TerraVueHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self) -> None:
         route = urlsplit(self.path).path
-        if route not in {"/api/rag/answer", "/api/agent/query"}:
+        if route not in {"/api/rag/answer", "/api/agent/query", "/api/agent/correction"}:
             self.send_error(404, "Ressource introuvable")
+            return
+        if route == "/api/agent/correction":
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length < 1 or length > 4096:
+                    raise ValueError("Taille de requête invalide.")
+                entry = record_correction(json.loads(self.rfile.read(length)))
+            except (ValueError, KeyError, TypeError, UnicodeError, json.JSONDecodeError) as exc:
+                self._json(400, {"error": str(exc) or "Correction invalide."})
+                return
+            except OSError:
+                self._json(500, {"error": "Enregistrement local indisponible."})
+                return
+            self._json(201, entry)
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))

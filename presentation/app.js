@@ -970,10 +970,45 @@ function bitemporalView() {
           </div>
         </article>`;
       }).join("")}
-    </div>`;
+    </div>
+    <article class="panel" style="margin-top:18px">
+      <span class="tag">F16 · correction tracée</span>
+      <h2>Signaler une classe à corriger</h2>
+      <p class="sub">Cette correction déclarée est conservée séparément de la prédiction du modèle. L'identité saisie n'est pas authentifiée et l'avis ne vaut pas arbitrage indépendant.</p>
+      <form id="tile-correction-form">
+        <div class="row">
+          <label>Tuile <select name="site_id" required>${rows.map((r) => `<option value="${esc(r.site_id)}">${esc(r.site_id)} · ${esc(r.sector)}</option>`).join("")}</select></label>
+          <label>Date <select name="date_label" required><option value="t1">T1</option><option value="t2">T2</option></select></label>
+          <label>Classe corrigée <select name="classe_corrigee" required>${Object.entries(classLabelsFr).map(([key, value]) => `<option value="${esc(key)}">${esc(value)}</option>`).join("")}</select></label>
+        </div>
+        <label>Auteur déclaré <input name="auteur" minlength="2" maxlength="100" required></label>
+        <label>Motif vérifiable <input name="motif" minlength="10" maxlength="500" required></label>
+        <button class="btn" type="submit">Enregistrer la correction</button>
+      </form>
+      <p id="tile-correction-status" class="sub" role="status"></p>
+    </article>`;
   view.querySelector("#open-bitemporal-planche").onclick = () =>
     openImageModal("results/bitemporal/planche_6_sites.png", "Six paires Sentinel-2 T1/T2",
       "Relecture visuelle", "Planche sans prédictions : comparer les deux dates avant de conclure.");
+  view.querySelector("#tile-correction-form").onsubmit = async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const status = view.querySelector("#tile-correction-status");
+    const payload = Object.fromEntries(new FormData(form).entries());
+    status.textContent = "Enregistrement local en cours…";
+    try {
+      const reply = await fetch("/api/agent/correction", {method: "POST",
+        headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)});
+      const result = await reply.json();
+      if (!reply.ok) throw new Error(result.error || "Correction non enregistrée.");
+      status.textContent = `Correction déclarée enregistrée (${result.id.slice(0, 12)}…). La prédiction initiale reste consultable.`;
+      form.reset();
+    } catch (error) {
+      status.textContent = error instanceof TypeError
+        ? "Démarrez le serveur local avec python -m src.rag.web."
+        : error.message;
+    }
+  };
   bindZoomImages();
 }
 

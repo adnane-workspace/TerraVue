@@ -72,3 +72,22 @@ def test_f5_export_is_public_without_opening_other_files(server):
     assert error.value.code == 405
     with urlopen(server + "/results/nlp/lora_training.json", timeout=3) as reply:
         assert json.load(reply)["status"] == "trained"
+
+
+def test_correction_route_records_declared_review_without_touching_predictions(server, monkeypatch):
+    seen = []
+
+    def fake_record(payload):
+        seen.append(payload)
+        return {"id": "trace123", "statut": "correction_declaree_non_arbitree"}
+
+    monkeypatch.setattr(web, "record_correction", fake_record)
+    body = json.dumps({"site_id": "MA003", "date_label": "t1",
+                       "classe_corrigee": "Forest", "auteur": "Lecteur",
+                       "motif": "Contrôle visuel motivé."}).encode()
+    request = Request(server + "/api/agent/correction", data=body,
+                      headers={"Content-Type": "application/json"}, method="POST")
+    with urlopen(request, timeout=3) as reply:
+        assert reply.status == 201
+        assert json.load(reply)["statut"] == "correction_declaree_non_arbitree"
+    assert seen[0]["site_id"] == "MA003"
