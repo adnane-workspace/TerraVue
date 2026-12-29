@@ -212,7 +212,9 @@ def search(question: str, index: Path = INDEX, top_k: int = 5, min_score: float 
     char_scores = linear_kernel(char_vectorizer.transform([expanded]), char_matrix).ravel()
     title_query = title_vectorizer.transform([expanded])
     title_scores = linear_kernel(title_query, title_matrix).ravel()
-    scores = np.asarray(text_scores + 0.5 * char_scores + 0.05 * title_scores)
+    # Give document titles enough weight to resolve manual/version ambiguity,
+    # while keeping word matches more important than OCR-tolerant characters.
+    scores = np.asarray(text_scores + 0.25 * char_scores + 0.10 * title_scores)
     # Character similarity alone can match placeholders such as "zzzzzz".
     scores[(text_scores == 0) & (title_scores == 0)] = 0
     # Tables of contents contain many query terms but rarely answer a question.

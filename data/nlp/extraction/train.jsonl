@@ -1,0 +1,300 @@
+{"id":"train_088","texte":"Estime la surface liée à la forêt dans MA111 en 2021.","cible":{"zone":"MA111","periode":["2021"],"theme":"forêt","objectif":"surface"}}
+{"id":"train_028","texte":"Classe l'occupation du sol de MA108 en 2021 pour la forêt.","cible":{"zone":"MA108","periode":["2021"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_283","texte":"Je souhaite rechercher une méthode documentée sur la forêt à MA110.","cible":{"zone":"MA110","periode":[],"theme":"forêt","objectif":"documentation"}}
+{"id":"train_180","texte":"Quelle est l'évolution de la forêt à MA106 de 2021 à 2024 ?","cible":{"zone":"MA106","periode":["2021","2024"],"theme":"forêt","objectif":"change"}}
+{"id":"train_249","texte":"Quelle méthode documentée concerne l'occupation du sol pour MA108 en 2019 ?","cible":{"zone":"MA108","periode":["2019"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_231","texte":"Recherche une règle sur l'urbanisation applicable à MA101 en 2020.","cible":{"zone":"MA101","periode":["2020"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_276","texte":"Quelle méthode documentée concerne l'occupation du sol pour MA103 en 2023 ?","cible":{"zone":"MA103","periode":["2023"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_066","texte":"Classe l'occupation du sol de MA118 en 2019 pour l'occupation du sol.","cible":{"zone":"MA118","periode":["2019"],"theme":"occupation_du_sol","objectif":"classification"}}
+{"id":"train_020","texte":"Je souhaite identifier la classe d'occupation du sol sur l'urbanisation à MA102.","cible":{"zone":"MA102","periode":[],"theme":"urbanisation","objectif":"classification"}}
+{"id":"train_174","texte":"Analyse le changement de la forêt dans MA107 entre 2019 et 2023.","cible":{"zone":"MA107","periode":["2019","2023"],"theme":"forêt","objectif":"change"}}
+{"id":"train_155","texte":"Compare MA128 en 2024 et 2025 pour les changements de la forêt.","cible":{"zone":"MA128","periode":["2024","2025"],"theme":"forêt","objectif":"change"}}
+{"id":"train_065","texte":"Classe l'occupation du sol de MA122 en 2021 pour la forêt.","cible":{"zone":"MA122","periode":["2021"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_279","texte":"Recherche une règle sur l'occupation du sol applicable à MA112 en 2023.","cible":{"zone":"MA112","periode":["2023"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_182","texte":"Quelle est l'évolution de la forêt à MA119 de 2020 à 2021 ?","cible":{"zone":"MA119","periode":["2020","2021"],"theme":"forêt","objectif":"change"}}
+{"id":"train_027","texte":"Je veux classifier une tuile de MA111 en 2019 concernant l'agriculture.","cible":{"zone":"MA111","periode":["2019"],"theme":"agriculture","objectif":"classification"}}
+{"id":"train_161","texte":"Compare MA113 en 2021 et 2022 pour les changements de l'agriculture.","cible":{"zone":"MA113","periode":["2021","2022"],"theme":"agriculture","objectif":"change"}}
+{"id":"train_113","texte":"Quelle superficie de l'urbanisation trouve-t-on à MA106 en 2022 ?","cible":{"zone":"MA106","periode":["2022"],"theme":"urbanisation","objectif":"surface"}}
+{"id":"train_030","texte":"Je veux classifier une tuile de MA108 en 2021 concernant l'agriculture.","cible":{"zone":"MA108","periode":["2021"],"theme":"agriculture","objectif":"classification"}}
+{"id":"train_260","texte":"Je souhaite rechercher une méthode documentée sur l'eau en 2022.","cible":{"zone":null,"periode":["2022"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_023","texte":"Dans MA115, identifie la classe liée à l'occupation du sol pour 2019.","cible":{"zone":"MA115","periode":["2019"],"theme":"occupation_du_sol","objectif":"classification"}}
+{"id":"train_211","texte":"Analyse le changement de l'occupation du sol dans MA117 entre 2023 et 2025.","cible":{"zone":"MA117","periode":["2023","2025"],"theme":"occupation_du_sol","objectif":"change"}}
+{"id":"train_141","texte":"Pour MA127 en 2024, calcule les surfaces de la forêt.","cible":{"zone":"MA127","periode":["2024"],"theme":"forêt","objectif":"surface"}}
+{"id":"train_207","texte":"Compare MA112 en 2022 et 2023 pour les changements de la forêt.","cible":{"zone":"MA112","periode":["2022","2023"],"theme":"forêt","objectif":"change"}}
+{"id":"train_236","texte":"Trouve des sources expliquant l'urbanisation à MA124 pour 2022.","cible":{"zone":"MA124","periode":["2022"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_248","texte":"Quelle méthode documentée concerne l'occupation du sol pour MA125 en 2024 ?","cible":{"zone":"MA125","periode":["2024"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_176","texte":"Analyse le changement de l'urbanisation dans MA104 entre 2019 et 2023.","cible":{"zone":"MA104","periode":["2019","2023"],"theme":"urbanisation","objectif":"change"}}
+{"id":"train_177","texte":"Compare MA105 en 2021 et 2023 pour les changements de l'eau.","cible":{"zone":"MA105","periode":["2021","2023"],"theme":"eau","objectif":"change"}}
+{"id":"train_100","texte":"Pour MA109 en 2022, calcule les surfaces de l'eau.","cible":{"zone":"MA109","periode":["2022"],"theme":"eau","objectif":"surface"}}
+{"id":"train_003","texte":"Dans MA130, identifie la classe liée à l'urbanisation pour 2019.","cible":{"zone":"MA130","periode":["2019"],"theme":"urbanisation","objectif":"classification"}}
+{"id":"train_137","texte":"Pour MA124 en 2020, calcule les surfaces de la forêt.","cible":{"zone":"MA124","periode":["2020"],"theme":"forêt","objectif":"surface"}}
+{"id":"train_250","texte":"Quelle méthode documentée concerne l'agriculture pour MA113 en 2024 ?","cible":{"zone":"MA113","periode":["2024"],"theme":"agriculture","objectif":"documentation"}}
+{"id":"train_068","texte":"Classe l'occupation du sol de MA114 en 2020 pour l'eau.","cible":{"zone":"MA114","periode":["2020"],"theme":"eau","objectif":"classification"}}
+{"id":"train_264","texte":"Je souhaite rechercher une méthode documentée sur l'eau à MA109.","cible":{"zone":"MA109","periode":[],"theme":"eau","objectif":"documentation"}}
+{"id":"train_087","texte":"Pour MA120 en 2019, calcule les surfaces de la forêt.","cible":{"zone":"MA120","periode":["2019"],"theme":"forêt","objectif":"surface"}}
+{"id":"train_070","texte":"Je veux classifier une tuile de MA129 en 2023 concernant l'urbanisation.","cible":{"zone":"MA129","periode":["2023"],"theme":"urbanisation","objectif":"classification"}}
+{"id":"train_273","texte":"Recherche une règle sur la forêt applicable à MA112 en 2020.","cible":{"zone":"MA112","periode":["2020"],"theme":"forêt","objectif":"documentation"}}
+{"id":"train_297","texte":"Recherche une règle sur l'occupation du sol applicable à MA130 en 2020.","cible":{"zone":"MA130","periode":["2020"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_154","texte":"Compare MA107 en 2023 et 2025 pour les changements de l'occupation du sol.","cible":{"zone":"MA107","periode":["2023","2025"],"theme":"occupation_du_sol","objectif":"change"}}
+{"id":"train_016","texte":"Dans MA107, identifie la classe liée à l'urbanisation pour 2019.","cible":{"zone":"MA107","periode":["2019"],"theme":"urbanisation","objectif":"classification"}}
+{"id":"train_199","texte":"Compare MA128 en 2019 et 2020 pour les changements de l'agriculture.","cible":{"zone":"MA128","periode":["2019","2020"],"theme":"agriculture","objectif":"change"}}
+{"id":"train_049","texte":"Je veux classifier une tuile de MA129 en 2020 concernant l'urbanisation.","cible":{"zone":"MA129","periode":["2020"],"theme":"urbanisation","objectif":"classification"}}
+{"id":"train_165","texte":"Quelle est l'évolution de l'eau à MA109 de 2024 à 2025 ?","cible":{"zone":"MA109","periode":["2024","2025"],"theme":"eau","objectif":"change"}}
+{"id":"train_106","texte":"Estime la surface liée à l'agriculture dans MA121 en 2020.","cible":{"zone":"MA121","periode":["2020"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_240","texte":"Trouve des sources expliquant l'occupation du sol à MA101 pour 2023.","cible":{"zone":"MA101","periode":["2023"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_034","texte":"Dans MA107, identifie la classe liée à l'occupation du sol pour 2023.","cible":{"zone":"MA107","periode":["2023"],"theme":"occupation_du_sol","objectif":"classification"}}
+{"id":"train_073","texte":"Classe l'occupation du sol de MA109 en 2022 pour l'urbanisation.","cible":{"zone":"MA109","periode":["2022"],"theme":"urbanisation","objectif":"classification"}}
+{"id":"train_300","texte":"Recherche une règle sur l'agriculture applicable à MA110 en 2020.","cible":{"zone":"MA110","periode":["2020"],"theme":"agriculture","objectif":"documentation"}}
+{"id":"train_281","texte":"Recherche une règle sur l'occupation du sol applicable à MA123 en 2020.","cible":{"zone":"MA123","periode":["2020"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_293","texte":"Quelle méthode documentée concerne l'urbanisation pour MA127 en 2021 ?","cible":{"zone":"MA127","periode":["2021"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_252","texte":"Quelle méthode documentée concerne la forêt pour MA102 en 2019 ?","cible":{"zone":"MA102","periode":["2019"],"theme":"forêt","objectif":"documentation"}}
+{"id":"train_216","texte":"Analyse le changement de l'occupation du sol dans MA124 entre 2020 et 2023.","cible":{"zone":"MA124","periode":["2020","2023"],"theme":"occupation_du_sol","objectif":"change"}}
+{"id":"train_242","texte":"Quelle méthode documentée concerne l'occupation du sol pour MA105 en 2021 ?","cible":{"zone":"MA105","periode":["2021"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_158","texte":"Quelle est l'évolution de l'eau à MA104 de 2019 à 2023 ?","cible":{"zone":"MA104","periode":["2019","2023"],"theme":"eau","objectif":"change"}}
+{"id":"train_061","texte":"Je veux classifier une tuile de MA108 en 2022 concernant la forêt.","cible":{"zone":"MA108","periode":["2022"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_004","texte":"Je veux classifier une tuile de MA107 en 2021 concernant la forêt.","cible":{"zone":"MA107","periode":["2021"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_032","texte":"Je veux classifier une tuile de MA129 en 2019 concernant la forêt.","cible":{"zone":"MA129","periode":["2019"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_091","texte":"Quelle superficie de l'agriculture trouve-t-on à MA119 en 2019 ?","cible":{"zone":"MA119","periode":["2019"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_245","texte":"Je souhaite rechercher une méthode documentée sur l'eau à MA111.","cible":{"zone":"MA111","periode":[],"theme":"eau","objectif":"documentation"}}
+{"id":"train_170","texte":"Je souhaite analyser les changements sur l'urbanisation à MA105.","cible":{"zone":"MA105","periode":[],"theme":"urbanisation","objectif":"change"}}
+{"id":"train_163","texte":"Compare MA113 en 2019 et 2021 pour les changements de la forêt.","cible":{"zone":"MA113","periode":["2019","2021"],"theme":"forêt","objectif":"change"}}
+{"id":"train_064","texte":"Je veux classifier une tuile de MA121 en 2020 concernant l'eau.","cible":{"zone":"MA121","periode":["2020"],"theme":"eau","objectif":"classification"}}
+{"id":"train_224","texte":"Quelle est l'évolution de l'urbanisation à MA104 de 2020 à 2022 ?","cible":{"zone":"MA104","periode":["2020","2022"],"theme":"urbanisation","objectif":"change"}}
+{"id":"train_268","texte":"Quelle méthode documentée concerne l'urbanisation pour MA111 en 2019 ?","cible":{"zone":"MA111","periode":["2019"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_254","texte":"Recherche une règle sur l'agriculture applicable à MA104 en 2021.","cible":{"zone":"MA104","periode":["2021"],"theme":"agriculture","objectif":"documentation"}}
+{"id":"train_152","texte":"Quelle est l'évolution de la forêt à MA107 de 2019 à 2023 ?","cible":{"zone":"MA107","periode":["2019","2023"],"theme":"forêt","objectif":"change"}}
+{"id":"train_081","texte":"Estime la surface liée à l'urbanisation dans MA115 en 2023.","cible":{"zone":"MA115","periode":["2023"],"theme":"urbanisation","objectif":"surface"}}
+{"id":"train_108","texte":"Pour MA126 en 2021, calcule les surfaces de la forêt.","cible":{"zone":"MA126","periode":["2021"],"theme":"forêt","objectif":"surface"}}
+{"id":"train_033","texte":"Je veux classifier une tuile de MA130 en 2021 concernant l'eau.","cible":{"zone":"MA130","periode":["2021"],"theme":"eau","objectif":"classification"}}
+{"id":"train_010","texte":"Dans MA119, identifie la classe liée à l'eau pour 2020.","cible":{"zone":"MA119","periode":["2020"],"theme":"eau","objectif":"classification"}}
+{"id":"train_019","texte":"Dans MA128, identifie la classe liée à la forêt pour 2020.","cible":{"zone":"MA128","periode":["2020"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_190","texte":"Compare MA104 en 2023 et 2025 pour les changements de l'urbanisation.","cible":{"zone":"MA104","periode":["2023","2025"],"theme":"urbanisation","objectif":"change"}}
+{"id":"train_265","texte":"Recherche une règle sur l'eau applicable à MA125 en 2021.","cible":{"zone":"MA125","periode":["2021"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_287","texte":"Quelle méthode documentée concerne l'agriculture pour MA126 en 2019 ?","cible":{"zone":"MA126","periode":["2019"],"theme":"agriculture","objectif":"documentation"}}
+{"id":"train_127","texte":"Je souhaite estimer les surfaces sur l'eau en 2019.","cible":{"zone":null,"periode":["2019"],"theme":"eau","objectif":"surface"}}
+{"id":"train_205","texte":"Compare MA110 en 2020 et 2022 pour les changements de la forêt.","cible":{"zone":"MA110","periode":["2020","2022"],"theme":"forêt","objectif":"change"}}
+{"id":"train_201","texte":"Compare MA128 en 2022 et 2025 pour les changements de la forêt.","cible":{"zone":"MA128","periode":["2022","2025"],"theme":"forêt","objectif":"change"}}
+{"id":"train_271","texte":"Quelle méthode documentée concerne l'eau pour MA130 en 2021 ?","cible":{"zone":"MA130","periode":["2021"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_263","texte":"Recherche une règle sur l'agriculture applicable à MA102 en 2021.","cible":{"zone":"MA102","periode":["2021"],"theme":"agriculture","objectif":"documentation"}}
+{"id":"train_104","texte":"Estime la surface liée à la forêt dans MA105 en 2019.","cible":{"zone":"MA105","periode":["2019"],"theme":"forêt","objectif":"surface"}}
+{"id":"train_159","texte":"Quelle est l'évolution de l'eau à MA113 de 2021 à 2025 ?","cible":{"zone":"MA113","periode":["2021","2025"],"theme":"eau","objectif":"change"}}
+{"id":"train_290","texte":"Trouve des sources expliquant l'agriculture à MA107 pour 2022.","cible":{"zone":"MA107","periode":["2022"],"theme":"agriculture","objectif":"documentation"}}
+{"id":"train_119","texte":"Quelle superficie de la forêt trouve-t-on à MA114 en 2020 ?","cible":{"zone":"MA114","periode":["2020"],"theme":"forêt","objectif":"surface"}}
+{"id":"train_277","texte":"Je souhaite rechercher une méthode documentée sur l'agriculture en 2019.","cible":{"zone":null,"periode":["2019"],"theme":"agriculture","objectif":"documentation"}}
+{"id":"train_074","texte":"Je veux classifier une tuile de MA114 en 2019 concernant l'eau.","cible":{"zone":"MA114","periode":["2019"],"theme":"eau","objectif":"classification"}}
+{"id":"train_140","texte":"Quelle superficie de l'occupation du sol trouve-t-on à MA118 en 2021 ?","cible":{"zone":"MA118","periode":["2021"],"theme":"occupation_du_sol","objectif":"surface"}}
+{"id":"train_096","texte":"Pour MA124 en 2021, calcule les surfaces de l'occupation du sol.","cible":{"zone":"MA124","periode":["2021"],"theme":"occupation_du_sol","objectif":"surface"}}
+{"id":"train_115","texte":"Quelle superficie de l'urbanisation trouve-t-on à MA130 en 2019 ?","cible":{"zone":"MA130","periode":["2019"],"theme":"urbanisation","objectif":"surface"}}
+{"id":"train_143","texte":"Pour MA124 en 2020, calcule les surfaces de l'occupation du sol.","cible":{"zone":"MA124","periode":["2020"],"theme":"occupation_du_sol","objectif":"surface"}}
+{"id":"train_085","texte":"Estime la surface liée à l'agriculture dans MA117 en 2021.","cible":{"zone":"MA117","periode":["2021"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_017","texte":"Dans MA123, identifie la classe liée à l'agriculture pour 2020.","cible":{"zone":"MA123","periode":["2020"],"theme":"agriculture","objectif":"classification"}}
+{"id":"train_098","texte":"Pour MA129 en 2022, calcule les surfaces de l'eau.","cible":{"zone":"MA129","periode":["2022"],"theme":"eau","objectif":"surface"}}
+{"id":"train_203","texte":"Quelle est l'évolution de l'occupation du sol à MA105 de 2023 à 2025 ?","cible":{"zone":"MA105","periode":["2023","2025"],"theme":"occupation_du_sol","objectif":"change"}}
+{"id":"train_162","texte":"Analyse le changement de l'occupation du sol dans MA115 entre 2021 et 2022.","cible":{"zone":"MA115","periode":["2021","2022"],"theme":"occupation_du_sol","objectif":"change"}}
+{"id":"train_136","texte":"Estime la surface liée à l'urbanisation dans MA127 en 2021.","cible":{"zone":"MA127","periode":["2021"],"theme":"urbanisation","objectif":"surface"}}
+{"id":"train_058","texte":"Je souhaite identifier la classe d'occupation du sol sur l'occupation du sol à MA119.","cible":{"zone":"MA119","periode":[],"theme":"occupation_du_sol","objectif":"classification"}}
+{"id":"train_040","texte":"Dans MA119, identifie la classe liée à l'occupation du sol pour 2023.","cible":{"zone":"MA119","periode":["2023"],"theme":"occupation_du_sol","objectif":"classification"}}
+{"id":"train_130","texte":"Estime la surface liée à l'occupation du sol dans MA117 en 2019.","cible":{"zone":"MA117","periode":["2019"],"theme":"occupation_du_sol","objectif":"surface"}}
+{"id":"train_094","texte":"Estime la surface liée à la forêt dans MA102 en 2020.","cible":{"zone":"MA102","periode":["2020"],"theme":"forêt","objectif":"surface"}}
+{"id":"train_129","texte":"Estime la surface liée à l'agriculture dans MA128 en 2020.","cible":{"zone":"MA128","periode":["2020"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_053","texte":"Classe l'occupation du sol de MA104 en 2022 pour l'eau.","cible":{"zone":"MA104","periode":["2022"],"theme":"eau","objectif":"classification"}}
+{"id":"train_139","texte":"Estime la surface liée à l'agriculture dans MA114 en 2021.","cible":{"zone":"MA114","periode":["2021"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_210","texte":"Analyse le changement de l'occupation du sol dans MA109 entre 2020 et 2022.","cible":{"zone":"MA109","periode":["2020","2022"],"theme":"occupation_du_sol","objectif":"change"}}
+{"id":"train_209","texte":"Compare MA129 en 2021 et 2024 pour les changements de l'urbanisation.","cible":{"zone":"MA129","periode":["2021","2024"],"theme":"urbanisation","objectif":"change"}}
+{"id":"train_082","texte":"Pour MA101 en 2019, calcule les surfaces de l'occupation du sol.","cible":{"zone":"MA101","periode":["2019"],"theme":"occupation_du_sol","objectif":"surface"}}
+{"id":"train_187","texte":"Quelle est l'évolution de l'eau à MA130 de 2021 à 2024 ?","cible":{"zone":"MA130","periode":["2021","2024"],"theme":"eau","objectif":"change"}}
+{"id":"train_197","texte":"Compare MA112 en 2020 et 2023 pour les changements de la forêt.","cible":{"zone":"MA112","periode":["2020","2023"],"theme":"forêt","objectif":"change"}}
+{"id":"train_167","texte":"Quelle est l'évolution de l'urbanisation à MA110 de 2024 à 2025 ?","cible":{"zone":"MA110","periode":["2024","2025"],"theme":"urbanisation","objectif":"change"}}
+{"id":"train_105","texte":"Pour MA113 en 2021, calcule les surfaces de l'eau.","cible":{"zone":"MA113","periode":["2021"],"theme":"eau","objectif":"surface"}}
+{"id":"train_173","texte":"Quelle est l'évolution de l'occupation du sol à MA101 de 2019 à 2020 ?","cible":{"zone":"MA101","periode":["2019","2020"],"theme":"occupation_du_sol","objectif":"change"}}
+{"id":"train_128","texte":"Quelle superficie de l'occupation du sol trouve-t-on à MA108 en 2024 ?","cible":{"zone":"MA108","periode":["2024"],"theme":"occupation_du_sol","objectif":"surface"}}
+{"id":"train_294","texte":"Je souhaite rechercher une méthode documentée sur l'eau en 2020.","cible":{"zone":null,"periode":["2020"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_218","texte":"Compare MA118 en 2020 et 2023 pour les changements de l'occupation du sol.","cible":{"zone":"MA118","periode":["2020","2023"],"theme":"occupation_du_sol","objectif":"change"}}
+{"id":"train_285","texte":"Trouve des sources expliquant l'occupation du sol à MA113 pour 2021.","cible":{"zone":"MA113","periode":["2021"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_080","texte":"Pour MA112 en 2019, calcule les surfaces de l'eau.","cible":{"zone":"MA112","periode":["2019"],"theme":"eau","objectif":"surface"}}
+{"id":"train_178","texte":"Compare MA114 en 2020 et 2021 pour les changements de la forêt.","cible":{"zone":"MA114","periode":["2020","2021"],"theme":"forêt","objectif":"change"}}
+{"id":"train_089","texte":"Estime la surface liée à l'agriculture dans MA107 en 2019.","cible":{"zone":"MA107","periode":["2019"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_257","texte":"Trouve des sources expliquant l'urbanisation à MA128 pour 2023.","cible":{"zone":"MA128","periode":["2023"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_122","texte":"Quelle superficie de la forêt trouve-t-on à MA101 en 2022 ?","cible":{"zone":"MA101","periode":["2022"],"theme":"forêt","objectif":"surface"}}
+{"id":"train_206","texte":"Compare MA125 en 2020 et 2024 pour les changements de l'occupation du sol.","cible":{"zone":"MA125","periode":["2020","2024"],"theme":"occupation_du_sol","objectif":"change"}}
+{"id":"train_286","texte":"Quelle méthode documentée concerne la forêt pour MA124 en 2022 ?","cible":{"zone":"MA124","periode":["2022"],"theme":"forêt","objectif":"documentation"}}
+{"id":"train_153","texte":"Quelle est l'évolution de la forêt à MA114 de 2020 à 2025 ?","cible":{"zone":"MA114","periode":["2020","2025"],"theme":"forêt","objectif":"change"}}
+{"id":"train_145","texte":"Pour MA123 en 2020, calcule les surfaces de la forêt.","cible":{"zone":"MA123","periode":["2020"],"theme":"forêt","objectif":"surface"}}
+{"id":"train_194","texte":"Analyse le changement de l'eau dans MA123 entre 2022 et 2023.","cible":{"zone":"MA123","periode":["2022","2023"],"theme":"eau","objectif":"change"}}
+{"id":"train_142","texte":"Estime la surface liée à la forêt dans MA115 en 2020.","cible":{"zone":"MA115","periode":["2020"],"theme":"forêt","objectif":"surface"}}
+{"id":"train_035","texte":"Je souhaite identifier la classe d'occupation du sol sur l'eau en 2019.","cible":{"zone":null,"periode":["2019"],"theme":"eau","objectif":"classification"}}
+{"id":"train_146","texte":"Pour MA126 en 2019, calcule les surfaces de l'agriculture.","cible":{"zone":"MA126","periode":["2019"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_189","texte":"Je souhaite analyser les changements sur l'eau à MA101.","cible":{"zone":"MA101","periode":[],"theme":"eau","objectif":"change"}}
+{"id":"train_247","texte":"Recherche une règle sur l'urbanisation applicable à MA104 en 2019.","cible":{"zone":"MA104","periode":["2019"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_269","texte":"Quelle méthode documentée concerne l'urbanisation pour MA102 en 2019 ?","cible":{"zone":"MA102","periode":["2019"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_235","texte":"Recherche une règle sur l'occupation du sol applicable à MA110 en 2019.","cible":{"zone":"MA110","periode":["2019"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_251","texte":"Recherche une règle sur l'eau applicable à MA109 en 2021.","cible":{"zone":"MA109","periode":["2021"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_299","texte":"Trouve des sources expliquant l'agriculture à MA127 pour 2020.","cible":{"zone":"MA127","periode":["2020"],"theme":"agriculture","objectif":"documentation"}}
+{"id":"train_075","texte":"Je veux classifier une tuile de MA129 en 2020 concernant l'agriculture.","cible":{"zone":"MA129","periode":["2020"],"theme":"agriculture","objectif":"classification"}}
+{"id":"train_008","texte":"Classe l'occupation du sol de MA119 en 2020 pour l'urbanisation.","cible":{"zone":"MA119","periode":["2020"],"theme":"urbanisation","objectif":"classification"}}
+{"id":"train_121","texte":"Quelle superficie de l'occupation du sol trouve-t-on à MA127 en 2022 ?","cible":{"zone":"MA127","periode":["2022"],"theme":"occupation_du_sol","objectif":"surface"}}
+{"id":"train_124","texte":"Pour MA124 en 2020, calcule les surfaces de l'urbanisation.","cible":{"zone":"MA124","periode":["2020"],"theme":"urbanisation","objectif":"surface"}}
+{"id":"train_001","texte":"Je souhaite identifier la classe d'occupation du sol sur l'agriculture en 2020.","cible":{"zone":null,"periode":["2020"],"theme":"agriculture","objectif":"classification"}}
+{"id":"train_259","texte":"Trouve des sources expliquant l'occupation du sol à MA109 pour 2023.","cible":{"zone":"MA109","periode":["2023"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_055","texte":"Je veux classifier une tuile de MA125 en 2019 concernant la forêt.","cible":{"zone":"MA125","periode":["2019"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_181","texte":"Compare MA110 en 2022 et 2025 pour les changements de l'eau.","cible":{"zone":"MA110","periode":["2022","2025"],"theme":"eau","objectif":"change"}}
+{"id":"train_047","texte":"Dans MA121, identifie la classe liée à l'occupation du sol pour 2021.","cible":{"zone":"MA121","periode":["2021"],"theme":"occupation_du_sol","objectif":"classification"}}
+{"id":"train_186","texte":"Compare MA113 en 2020 et 2021 pour les changements de l'urbanisation.","cible":{"zone":"MA113","periode":["2020","2021"],"theme":"urbanisation","objectif":"change"}}
+{"id":"train_222","texte":"Analyse le changement de l'urbanisation dans MA109 entre 2019 et 2024.","cible":{"zone":"MA109","periode":["2019","2024"],"theme":"urbanisation","objectif":"change"}}
+{"id":"train_275","texte":"Trouve des sources expliquant l'eau à MA119 pour 2021.","cible":{"zone":"MA119","periode":["2021"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_175","texte":"Compare MA122 en 2020 et 2021 pour les changements de l'agriculture.","cible":{"zone":"MA122","periode":["2020","2021"],"theme":"agriculture","objectif":"change"}}
+{"id":"train_196","texte":"Quelle est l'évolution de l'urbanisation à MA103 de 2020 à 2021 ?","cible":{"zone":"MA103","periode":["2020","2021"],"theme":"urbanisation","objectif":"change"}}
+{"id":"train_244","texte":"Trouve des sources expliquant l'eau à MA111 pour 2019.","cible":{"zone":"MA111","periode":["2019"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_135","texte":"Estime la surface liée à l'eau dans MA125 en 2019.","cible":{"zone":"MA125","periode":["2019"],"theme":"eau","objectif":"surface"}}
+{"id":"train_078","texte":"Estime la surface liée à l'occupation du sol dans MA112 en 2019.","cible":{"zone":"MA112","periode":["2019"],"theme":"occupation_du_sol","objectif":"surface"}}
+{"id":"train_179","texte":"Analyse le changement de l'eau dans MA111 entre 2021 et 2023.","cible":{"zone":"MA111","periode":["2021","2023"],"theme":"eau","objectif":"change"}}
+{"id":"train_043","texte":"Je veux classifier une tuile de MA101 en 2020 concernant l'urbanisation.","cible":{"zone":"MA101","periode":["2020"],"theme":"urbanisation","objectif":"classification"}}
+{"id":"train_215","texte":"Compare MA129 en 2023 et 2024 pour les changements de l'agriculture.","cible":{"zone":"MA129","periode":["2023","2024"],"theme":"agriculture","objectif":"change"}}
+{"id":"train_208","texte":"Je souhaite analyser les changements sur l'occupation du sol à MA111.","cible":{"zone":"MA111","periode":[],"theme":"occupation_du_sol","objectif":"change"}}
+{"id":"train_071","texte":"Dans MA120, identifie la classe liée à l'urbanisation pour 2020.","cible":{"zone":"MA120","periode":["2020"],"theme":"urbanisation","objectif":"classification"}}
+{"id":"train_241","texte":"Trouve des sources expliquant l'urbanisation à MA109 pour 2019.","cible":{"zone":"MA109","periode":["2019"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_072","texte":"Dans MA107, identifie la classe liée à l'urbanisation pour 2022.","cible":{"zone":"MA107","periode":["2022"],"theme":"urbanisation","objectif":"classification"}}
+{"id":"train_274","texte":"Recherche une règle sur la forêt applicable à MA129 en 2021.","cible":{"zone":"MA129","periode":["2021"],"theme":"forêt","objectif":"documentation"}}
+{"id":"train_217","texte":"Analyse le changement de l'eau dans MA124 entre 2020 et 2022.","cible":{"zone":"MA124","periode":["2020","2022"],"theme":"eau","objectif":"change"}}
+{"id":"train_090","texte":"Quelle superficie de l'occupation du sol trouve-t-on à MA105 en 2019 ?","cible":{"zone":"MA105","periode":["2019"],"theme":"occupation_du_sol","objectif":"surface"}}
+{"id":"train_031","texte":"Dans MA101, identifie la classe liée à l'agriculture pour 2021.","cible":{"zone":"MA101","periode":["2021"],"theme":"agriculture","objectif":"classification"}}
+{"id":"train_149","texte":"Pour MA108 en 2020, calcule les surfaces de l'eau.","cible":{"zone":"MA108","periode":["2020"],"theme":"eau","objectif":"surface"}}
+{"id":"train_132","texte":"Estime la surface liée à l'occupation du sol dans MA111 en 2019.","cible":{"zone":"MA111","periode":["2019"],"theme":"occupation_du_sol","objectif":"surface"}}
+{"id":"train_223","texte":"Compare MA114 en 2022 et 2023 pour les changements de l'agriculture.","cible":{"zone":"MA114","periode":["2022","2023"],"theme":"agriculture","objectif":"change"}}
+{"id":"train_166","texte":"Quelle est l'évolution de l'urbanisation à MA114 de 2019 à 2022 ?","cible":{"zone":"MA114","periode":["2019","2022"],"theme":"urbanisation","objectif":"change"}}
+{"id":"train_289","texte":"Recherche une règle sur l'eau applicable à MA113 en 2024.","cible":{"zone":"MA113","periode":["2024"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_282","texte":"Recherche une règle sur l'eau applicable à MA117 en 2020.","cible":{"zone":"MA117","periode":["2020"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_261","texte":"Trouve des sources expliquant l'occupation du sol à MA105 pour 2020.","cible":{"zone":"MA105","periode":["2020"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_193","texte":"Analyse le changement de l'agriculture dans MA101 entre 2019 et 2021.","cible":{"zone":"MA101","periode":["2019","2021"],"theme":"agriculture","objectif":"change"}}
+{"id":"train_083","texte":"Quelle superficie de l'agriculture trouve-t-on à MA115 en 2021 ?","cible":{"zone":"MA115","periode":["2021"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_123","texte":"Quelle superficie de l'eau trouve-t-on à MA115 en 2019 ?","cible":{"zone":"MA115","periode":["2019"],"theme":"eau","objectif":"surface"}}
+{"id":"train_221","texte":"Quelle est l'évolution de l'agriculture à MA103 de 2020 à 2022 ?","cible":{"zone":"MA103","periode":["2020","2022"],"theme":"agriculture","objectif":"change"}}
+{"id":"train_272","texte":"Trouve des sources expliquant l'eau à MA120 pour 2022.","cible":{"zone":"MA120","periode":["2022"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_015","texte":"Classe l'occupation du sol de MA106 en 2021 pour l'eau.","cible":{"zone":"MA106","periode":["2021"],"theme":"eau","objectif":"classification"}}
+{"id":"train_052","texte":"Je souhaite identifier la classe d'occupation du sol sur l'urbanisation en 2022.","cible":{"zone":null,"periode":["2022"],"theme":"urbanisation","objectif":"classification"}}
+{"id":"train_050","texte":"Je veux classifier une tuile de MA106 en 2020 concernant l'eau.","cible":{"zone":"MA106","periode":["2020"],"theme":"eau","objectif":"classification"}}
+{"id":"train_157","texte":"Compare MA125 en 2019 et 2025 pour les changements de l'eau.","cible":{"zone":"MA125","periode":["2019","2025"],"theme":"eau","objectif":"change"}}
+{"id":"train_084","texte":"Quelle superficie de l'urbanisation trouve-t-on à MA111 en 2019 ?","cible":{"zone":"MA111","periode":["2019"],"theme":"urbanisation","objectif":"surface"}}
+{"id":"train_156","texte":"Compare MA129 en 2019 et 2020 pour les changements de la forêt.","cible":{"zone":"MA129","periode":["2019","2020"],"theme":"forêt","objectif":"change"}}
+{"id":"train_063","texte":"Je veux classifier une tuile de MA126 en 2022 concernant la forêt.","cible":{"zone":"MA126","periode":["2022"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_107","texte":"Quelle superficie de l'eau trouve-t-on à MA102 en 2020 ?","cible":{"zone":"MA102","periode":["2020"],"theme":"eau","objectif":"surface"}}
+{"id":"train_054","texte":"Classe l'occupation du sol de MA116 en 2019 pour l'occupation du sol.","cible":{"zone":"MA116","periode":["2019"],"theme":"occupation_du_sol","objectif":"classification"}}
+{"id":"train_069","texte":"Je souhaite identifier la classe d'occupation du sol sur la forêt en 2020.","cible":{"zone":null,"periode":["2020"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_002","texte":"Dans MA105, identifie la classe liée à l'eau pour 2019.","cible":{"zone":"MA105","periode":["2019"],"theme":"eau","objectif":"classification"}}
+{"id":"train_038","texte":"Dans MA127, identifie la classe liée à la forêt pour 2019.","cible":{"zone":"MA127","periode":["2019"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_147","texte":"Pour MA102 en 2019, calcule les surfaces de l'eau.","cible":{"zone":"MA102","periode":["2019"],"theme":"eau","objectif":"surface"}}
+{"id":"train_126","texte":"Quelle superficie de la forêt trouve-t-on à MA119 en 2023 ?","cible":{"zone":"MA119","periode":["2023"],"theme":"forêt","objectif":"surface"}}
+{"id":"train_110","texte":"Je souhaite estimer les surfaces sur la forêt en 2022.","cible":{"zone":null,"periode":["2022"],"theme":"forêt","objectif":"surface"}}
+{"id":"train_204","texte":"Quelle est l'évolution de l'urbanisation à MA123 de 2024 à 2025 ?","cible":{"zone":"MA123","periode":["2024","2025"],"theme":"urbanisation","objectif":"change"}}
+{"id":"train_117","texte":"Estime la surface liée à l'urbanisation dans MA130 en 2022.","cible":{"zone":"MA130","periode":["2022"],"theme":"urbanisation","objectif":"surface"}}
+{"id":"train_227","texte":"Recherche une règle sur l'occupation du sol applicable à MA107 en 2020.","cible":{"zone":"MA107","periode":["2020"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_046","texte":"Classe l'occupation du sol de MA104 en 2022 pour l'occupation du sol.","cible":{"zone":"MA104","periode":["2022"],"theme":"occupation_du_sol","objectif":"classification"}}
+{"id":"train_219","texte":"Je souhaite analyser les changements sur l'occupation du sol entre 2021 et 2025.","cible":{"zone":null,"periode":["2021","2025"],"theme":"occupation_du_sol","objectif":"change"}}
+{"id":"train_060","texte":"Dans MA102, identifie la classe liée à l'agriculture pour 2020.","cible":{"zone":"MA102","periode":["2020"],"theme":"agriculture","objectif":"classification"}}
+{"id":"train_198","texte":"Quelle est l'évolution de l'eau à MA119 de 2019 à 2020 ?","cible":{"zone":"MA119","periode":["2019","2020"],"theme":"eau","objectif":"change"}}
+{"id":"train_151","texte":"Je souhaite analyser les changements sur l'urbanisation entre 2021 et 2022.","cible":{"zone":null,"periode":["2021","2022"],"theme":"urbanisation","objectif":"change"}}
+{"id":"train_168","texte":"Je souhaite analyser les changements sur la forêt entre 2019 et 2025.","cible":{"zone":null,"periode":["2019","2025"],"theme":"forêt","objectif":"change"}}
+{"id":"train_292","texte":"Quelle méthode documentée concerne la forêt pour MA129 en 2019 ?","cible":{"zone":"MA129","periode":["2019"],"theme":"forêt","objectif":"documentation"}}
+{"id":"train_192","texte":"Compare MA124 en 2019 et 2023 pour les changements de l'agriculture.","cible":{"zone":"MA124","periode":["2019","2023"],"theme":"agriculture","objectif":"change"}}
+{"id":"train_005","texte":"Je veux classifier une tuile de MA105 en 2020 concernant l'occupation du sol.","cible":{"zone":"MA105","periode":["2020"],"theme":"occupation_du_sol","objectif":"classification"}}
+{"id":"train_202","texte":"Je souhaite analyser les changements sur l'urbanisation entre 2019 et 2024.","cible":{"zone":null,"periode":["2019","2024"],"theme":"urbanisation","objectif":"change"}}
+{"id":"train_169","texte":"Analyse le changement de la forêt dans MA129 entre 2020 et 2022.","cible":{"zone":"MA129","periode":["2020","2022"],"theme":"forêt","objectif":"change"}}
+{"id":"train_118","texte":"Estime la surface liée à l'agriculture dans MA125 en 2019.","cible":{"zone":"MA125","periode":["2019"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_014","texte":"Dans MA115, identifie la classe liée à l'occupation du sol pour 2021.","cible":{"zone":"MA115","periode":["2021"],"theme":"occupation_du_sol","objectif":"classification"}}
+{"id":"train_253","texte":"Recherche une règle sur l'urbanisation applicable à MA128 en 2019.","cible":{"zone":"MA128","periode":["2019"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_239","texte":"Recherche une règle sur l'urbanisation applicable à MA127 en 2019.","cible":{"zone":"MA127","periode":["2019"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_024","texte":"Je veux classifier une tuile de MA113 en 2023 concernant l'agriculture.","cible":{"zone":"MA113","periode":["2023"],"theme":"agriculture","objectif":"classification"}}
+{"id":"train_103","texte":"Quelle superficie de l'agriculture trouve-t-on à MA123 en 2020 ?","cible":{"zone":"MA123","periode":["2020"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_099","texte":"Estime la surface liée à l'eau dans MA129 en 2021.","cible":{"zone":"MA129","periode":["2021"],"theme":"eau","objectif":"surface"}}
+{"id":"train_125","texte":"Pour MA129 en 2021, calcule les surfaces de l'occupation du sol.","cible":{"zone":"MA129","periode":["2021"],"theme":"occupation_du_sol","objectif":"surface"}}
+{"id":"train_295","texte":"Recherche une règle sur l'urbanisation applicable à MA113 en 2022.","cible":{"zone":"MA113","periode":["2022"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_012","texte":"Dans MA128, identifie la classe liée à l'urbanisation pour 2019.","cible":{"zone":"MA128","periode":["2019"],"theme":"urbanisation","objectif":"classification"}}
+{"id":"train_238","texte":"Trouve des sources expliquant l'occupation du sol à MA122 pour 2019.","cible":{"zone":"MA122","periode":["2019"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_109","texte":"Pour MA112 en 2020, calcule les surfaces de l'urbanisation.","cible":{"zone":"MA112","periode":["2020"],"theme":"urbanisation","objectif":"surface"}}
+{"id":"train_256","texte":"Quelle méthode documentée concerne l'occupation du sol pour MA115 en 2020 ?","cible":{"zone":"MA115","periode":["2020"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_036","texte":"Je veux classifier une tuile de MA106 en 2022 concernant l'urbanisation.","cible":{"zone":"MA106","periode":["2022"],"theme":"urbanisation","objectif":"classification"}}
+{"id":"train_092","texte":"Pour MA103 en 2020, calcule les surfaces de la forêt.","cible":{"zone":"MA103","periode":["2020"],"theme":"forêt","objectif":"surface"}}
+{"id":"train_246","texte":"Trouve des sources expliquant l'agriculture à MA120 pour 2022.","cible":{"zone":"MA120","periode":["2022"],"theme":"agriculture","objectif":"documentation"}}
+{"id":"train_112","texte":"Quelle superficie de l'agriculture trouve-t-on à MA112 en 2022 ?","cible":{"zone":"MA112","periode":["2022"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_195","texte":"Compare MA118 en 2021 et 2022 pour les changements de l'eau.","cible":{"zone":"MA118","periode":["2021","2022"],"theme":"eau","objectif":"change"}}
+{"id":"train_226","texte":"Je souhaite rechercher une méthode documentée sur l'eau en 2019.","cible":{"zone":null,"periode":["2019"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_037","texte":"Je veux classifier une tuile de MA124 en 2019 concernant l'occupation du sol.","cible":{"zone":"MA124","periode":["2019"],"theme":"occupation_du_sol","objectif":"classification"}}
+{"id":"train_079","texte":"Pour MA122 en 2019, calcule les surfaces de l'occupation du sol.","cible":{"zone":"MA122","periode":["2019"],"theme":"occupation_du_sol","objectif":"surface"}}
+{"id":"train_288","texte":"Quelle méthode documentée concerne l'eau pour MA110 en 2022 ?","cible":{"zone":"MA110","periode":["2022"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_048","texte":"Dans MA124, identifie la classe liée à l'eau pour 2020.","cible":{"zone":"MA124","periode":["2020"],"theme":"eau","objectif":"classification"}}
+{"id":"train_059","texte":"Je veux classifier une tuile de MA117 en 2020 concernant la forêt.","cible":{"zone":"MA117","periode":["2020"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_262","texte":"Quelle méthode documentée concerne l'urbanisation pour MA124 en 2020 ?","cible":{"zone":"MA124","periode":["2020"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_120","texte":"Quelle superficie de l'agriculture trouve-t-on à MA117 en 2020 ?","cible":{"zone":"MA117","periode":["2020"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_212","texte":"Analyse le changement de la forêt dans MA123 entre 2021 et 2022.","cible":{"zone":"MA123","periode":["2021","2022"],"theme":"forêt","objectif":"change"}}
+{"id":"train_266","texte":"Recherche une règle sur l'occupation du sol applicable à MA130 en 2019.","cible":{"zone":"MA130","periode":["2019"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_013","texte":"Je veux classifier une tuile de MA123 en 2021 concernant l'agriculture.","cible":{"zone":"MA123","periode":["2021"],"theme":"agriculture","objectif":"classification"}}
+{"id":"train_116","texte":"Pour MA126 en 2019, calcule les surfaces de l'occupation du sol.","cible":{"zone":"MA126","periode":["2019"],"theme":"occupation_du_sol","objectif":"surface"}}
+{"id":"train_200","texte":"Compare MA125 en 2020 et 2025 pour les changements de l'occupation du sol.","cible":{"zone":"MA125","periode":["2020","2025"],"theme":"occupation_du_sol","objectif":"change"}}
+{"id":"train_270","texte":"Trouve des sources expliquant l'occupation du sol à MA107 pour 2019.","cible":{"zone":"MA107","periode":["2019"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_133","texte":"Je souhaite estimer les surfaces sur la forêt à MA113.","cible":{"zone":"MA113","periode":[],"theme":"forêt","objectif":"surface"}}
+{"id":"train_213","texte":"Quelle est l'évolution de l'agriculture à MA127 de 2024 à 2025 ?","cible":{"zone":"MA127","periode":["2024","2025"],"theme":"agriculture","objectif":"change"}}
+{"id":"train_114","texte":"Je souhaite estimer les surfaces sur la forêt à MA117.","cible":{"zone":"MA117","periode":[],"theme":"forêt","objectif":"surface"}}
+{"id":"train_183","texte":"Analyse le changement de l'agriculture dans MA111 entre 2020 et 2023.","cible":{"zone":"MA111","periode":["2020","2023"],"theme":"agriculture","objectif":"change"}}
+{"id":"train_188","texte":"Compare MA116 en 2024 et 2025 pour les changements de l'agriculture.","cible":{"zone":"MA116","periode":["2024","2025"],"theme":"agriculture","objectif":"change"}}
+{"id":"train_041","texte":"Je veux classifier une tuile de MA109 en 2019 concernant l'eau.","cible":{"zone":"MA109","periode":["2019"],"theme":"eau","objectif":"classification"}}
+{"id":"train_029","texte":"Dans MA120, identifie la classe liée à l'agriculture pour 2020.","cible":{"zone":"MA120","periode":["2020"],"theme":"agriculture","objectif":"classification"}}
+{"id":"train_086","texte":"Estime la surface liée à l'occupation du sol dans MA105 en 2019.","cible":{"zone":"MA105","periode":["2019"],"theme":"occupation_du_sol","objectif":"surface"}}
+{"id":"train_111","texte":"Pour MA101 en 2020, calcule les surfaces de l'eau.","cible":{"zone":"MA101","periode":["2020"],"theme":"eau","objectif":"surface"}}
+{"id":"train_185","texte":"Je souhaite analyser les changements sur l'eau entre 2020 et 2022.","cible":{"zone":null,"periode":["2020","2022"],"theme":"eau","objectif":"change"}}
+{"id":"train_160","texte":"Quelle est l'évolution de l'occupation du sol à MA115 de 2020 à 2021 ?","cible":{"zone":"MA115","periode":["2020","2021"],"theme":"occupation_du_sol","objectif":"change"}}
+{"id":"train_021","texte":"Dans MA122, identifie la classe liée à la forêt pour 2019.","cible":{"zone":"MA122","periode":["2019"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_102","texte":"Pour MA121 en 2022, calcule les surfaces de l'agriculture.","cible":{"zone":"MA121","periode":["2022"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_228","texte":"Trouve des sources expliquant l'urbanisation à MA119 pour 2023.","cible":{"zone":"MA119","periode":["2023"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_093","texte":"Je souhaite estimer les surfaces sur l'agriculture en 2022.","cible":{"zone":null,"periode":["2022"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_131","texte":"Estime la surface liée à l'urbanisation dans MA105 en 2021.","cible":{"zone":"MA105","periode":["2021"],"theme":"urbanisation","objectif":"surface"}}
+{"id":"train_164","texte":"Analyse le changement de l'eau dans MA120 entre 2020 et 2022.","cible":{"zone":"MA120","periode":["2020","2022"],"theme":"eau","objectif":"change"}}
+{"id":"train_057","texte":"Dans MA122, identifie la classe liée à l'occupation du sol pour 2023.","cible":{"zone":"MA122","periode":["2023"],"theme":"occupation_du_sol","objectif":"classification"}}
+{"id":"train_044","texte":"Je veux classifier une tuile de MA105 en 2022 concernant l'agriculture.","cible":{"zone":"MA105","periode":["2022"],"theme":"agriculture","objectif":"classification"}}
+{"id":"train_284","texte":"Recherche une règle sur l'urbanisation applicable à MA114 en 2019.","cible":{"zone":"MA114","periode":["2019"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_006","texte":"Dans MA111, identifie la classe liée à la forêt pour 2022.","cible":{"zone":"MA111","periode":["2022"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_267","texte":"Quelle méthode documentée concerne la forêt pour MA116 en 2022 ?","cible":{"zone":"MA116","periode":["2022"],"theme":"forêt","objectif":"documentation"}}
+{"id":"train_230","texte":"Trouve des sources expliquant l'eau à MA104 pour 2024.","cible":{"zone":"MA104","periode":["2024"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_062","texte":"Dans MA119, identifie la classe liée à la forêt pour 2022.","cible":{"zone":"MA119","periode":["2022"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_232","texte":"Recherche une règle sur l'eau applicable à MA126 en 2022.","cible":{"zone":"MA126","periode":["2022"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_009","texte":"Dans MA119, identifie la classe liée à la forêt pour 2020.","cible":{"zone":"MA119","periode":["2020"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_077","texte":"Pour MA118 en 2022, calcule les surfaces de l'urbanisation.","cible":{"zone":"MA118","periode":["2022"],"theme":"urbanisation","objectif":"surface"}}
+{"id":"train_134","texte":"Pour MA115 en 2019, calcule les surfaces de l'agriculture.","cible":{"zone":"MA115","periode":["2019"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_291","texte":"Trouve des sources expliquant l'urbanisation à MA117 pour 2023.","cible":{"zone":"MA117","periode":["2023"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_234","texte":"Trouve des sources expliquant l'occupation du sol à MA101 pour 2022.","cible":{"zone":"MA101","periode":["2022"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_255","texte":"Trouve des sources expliquant l'urbanisation à MA106 pour 2019.","cible":{"zone":"MA106","periode":["2019"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_056","texte":"Dans MA129, identifie la classe liée à l'eau pour 2019.","cible":{"zone":"MA129","periode":["2019"],"theme":"eau","objectif":"classification"}}
+{"id":"train_026","texte":"Dans MA105, identifie la classe liée à l'eau pour 2021.","cible":{"zone":"MA105","periode":["2021"],"theme":"eau","objectif":"classification"}}
+{"id":"train_097","texte":"Quelle superficie de l'agriculture trouve-t-on à MA112 en 2020 ?","cible":{"zone":"MA112","periode":["2020"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_051","texte":"Classe l'occupation du sol de MA114 en 2022 pour l'agriculture.","cible":{"zone":"MA114","periode":["2022"],"theme":"agriculture","objectif":"classification"}}
+{"id":"train_101","texte":"Pour MA114 en 2021, calcule les surfaces de l'agriculture.","cible":{"zone":"MA114","periode":["2021"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_233","texte":"Recherche une règle sur l'eau applicable à MA101 en 2021.","cible":{"zone":"MA101","periode":["2021"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_018","texte":"Je souhaite identifier la classe d'occupation du sol sur l'urbanisation en 2019.","cible":{"zone":null,"periode":["2019"],"theme":"urbanisation","objectif":"classification"}}
+{"id":"train_296","texte":"Quelle méthode documentée concerne l'occupation du sol pour MA105 en 2020 ?","cible":{"zone":"MA105","periode":["2020"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_067","texte":"Classe l'occupation du sol de MA119 en 2019 pour l'eau.","cible":{"zone":"MA119","periode":["2019"],"theme":"eau","objectif":"classification"}}
+{"id":"train_171","texte":"Compare MA116 en 2019 et 2022 pour les changements de l'occupation du sol.","cible":{"zone":"MA116","periode":["2019","2022"],"theme":"occupation_du_sol","objectif":"change"}}
+{"id":"train_298","texte":"Quelle méthode documentée concerne l'eau pour MA117 en 2019 ?","cible":{"zone":"MA117","periode":["2019"],"theme":"eau","objectif":"documentation"}}
+{"id":"train_243","texte":"Je souhaite rechercher une méthode documentée sur l'occupation du sol en 2021.","cible":{"zone":null,"periode":["2021"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_184","texte":"Quelle est l'évolution de l'agriculture à MA103 de 2019 à 2021 ?","cible":{"zone":"MA103","periode":["2019","2021"],"theme":"agriculture","objectif":"change"}}
+{"id":"train_138","texte":"Quelle superficie de la forêt trouve-t-on à MA111 en 2020 ?","cible":{"zone":"MA111","periode":["2020"],"theme":"forêt","objectif":"surface"}}
+{"id":"train_150","texte":"Pour MA110 en 2022, calcule les surfaces de l'eau.","cible":{"zone":"MA110","periode":["2022"],"theme":"eau","objectif":"surface"}}
+{"id":"train_095","texte":"Je souhaite estimer les surfaces sur la forêt à MA124.","cible":{"zone":"MA124","periode":[],"theme":"forêt","objectif":"surface"}}
+{"id":"train_022","texte":"Classe l'occupation du sol de MA118 en 2021 pour l'agriculture.","cible":{"zone":"MA118","periode":["2021"],"theme":"agriculture","objectif":"classification"}}
+{"id":"train_144","texte":"Je souhaite estimer les surfaces sur l'urbanisation en 2022.","cible":{"zone":null,"periode":["2022"],"theme":"urbanisation","objectif":"surface"}}
+{"id":"train_280","texte":"Trouve des sources expliquant l'occupation du sol à MA104 pour 2019.","cible":{"zone":"MA104","periode":["2019"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_025","texte":"Classe l'occupation du sol de MA106 en 2019 pour l'urbanisation.","cible":{"zone":"MA106","periode":["2019"],"theme":"urbanisation","objectif":"classification"}}
+{"id":"train_045","texte":"Classe l'occupation du sol de MA129 en 2019 pour l'eau.","cible":{"zone":"MA129","periode":["2019"],"theme":"eau","objectif":"classification"}}
+{"id":"train_278","texte":"Quelle méthode documentée concerne l'agriculture pour MA102 en 2022 ?","cible":{"zone":"MA102","periode":["2022"],"theme":"agriculture","objectif":"documentation"}}
+{"id":"train_225","texte":"Compare MA104 en 2019 et 2020 pour les changements de l'occupation du sol.","cible":{"zone":"MA104","periode":["2019","2020"],"theme":"occupation_du_sol","objectif":"change"}}
+{"id":"train_214","texte":"Analyse le changement de l'agriculture dans MA107 entre 2020 et 2024.","cible":{"zone":"MA107","periode":["2020","2024"],"theme":"agriculture","objectif":"change"}}
+{"id":"train_172","texte":"Analyse le changement de l'eau dans MA126 entre 2020 et 2021.","cible":{"zone":"MA126","periode":["2020","2021"],"theme":"eau","objectif":"change"}}
+{"id":"train_237","texte":"Recherche une règle sur la forêt applicable à MA107 en 2019.","cible":{"zone":"MA107","periode":["2019"],"theme":"forêt","objectif":"documentation"}}
+{"id":"train_148","texte":"Quelle superficie de l'occupation du sol trouve-t-on à MA103 en 2019 ?","cible":{"zone":"MA103","periode":["2019"],"theme":"occupation_du_sol","objectif":"surface"}}
+{"id":"train_076","texte":"Je souhaite estimer les surfaces sur l'agriculture en 2019.","cible":{"zone":null,"periode":["2019"],"theme":"agriculture","objectif":"surface"}}
+{"id":"train_042","texte":"Classe l'occupation du sol de MA107 en 2020 pour la forêt.","cible":{"zone":"MA107","periode":["2020"],"theme":"forêt","objectif":"classification"}}
+{"id":"train_191","texte":"Analyse le changement de la forêt dans MA108 entre 2021 et 2024.","cible":{"zone":"MA108","periode":["2021","2024"],"theme":"forêt","objectif":"change"}}
+{"id":"train_258","texte":"Trouve des sources expliquant l'occupation du sol à MA128 pour 2019.","cible":{"zone":"MA128","periode":["2019"],"theme":"occupation_du_sol","objectif":"documentation"}}
+{"id":"train_011","texte":"Je veux classifier une tuile de MA112 en 2019 concernant l'eau.","cible":{"zone":"MA112","periode":["2019"],"theme":"eau","objectif":"classification"}}
+{"id":"train_229","texte":"Recherche une règle sur l'urbanisation applicable à MA111 en 2020.","cible":{"zone":"MA111","periode":["2020"],"theme":"urbanisation","objectif":"documentation"}}
+{"id":"train_039","texte":"Je souhaite identifier la classe d'occupation du sol sur l'eau à MA104.","cible":{"zone":"MA104","periode":[],"theme":"eau","objectif":"classification"}}
+{"id":"train_220","texte":"Quelle est l'évolution de l'eau à MA112 de 2023 à 2025 ?","cible":{"zone":"MA112","periode":["2023","2025"],"theme":"eau","objectif":"change"}}
+{"id":"train_007","texte":"Dans MA119, identifie la classe liée à l'occupation du sol pour 2019.","cible":{"zone":"MA119","periode":["2019"],"theme":"occupation_du_sol","objectif":"classification"}}

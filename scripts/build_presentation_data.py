@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -152,7 +153,29 @@ def build_payload() -> Dict[str, Any]:
         if maroc_eval_path.is_file()
         else None
     )
-
+    bitemporal_path = PROJECT_ROOT / "results" / "bitemporal" / "cohort_summary.csv"
+    bitemporal = _read_csv_rows(bitemporal_path) if bitemporal_path.is_file() else []
+    if bitemporal and (len(bitemporal) != 6 or
+                       any(row["status"] != "analyzed" for row in bitemporal)):
+        raise ValueError("Le pilote bitemporel doit contenir six analyses terminées.")
+    for row in bitemporal:
+        if not re.fullmatch(r"MA\d{3}", row["site_id"]):
+            raise ValueError("Identifiant bitemporel invalide.")
+        analysis = json.loads((PROJECT_ROOT / "results" / "bitemporal" /
+                               row["site_id"] / "analysis.json").read_text(encoding="utf-8"))
+        if (analysis["date_t1"] != row["date_t1"] or
+                analysis["date_t2"] != row["date_t2"]):
+            raise ValueError(f"Dates bitemporelles incohérentes : {row['site_id']}")
+        row["top3_t1"] = analysis["t1"]["top_3"]
+        row["top3_t2"] = analysis["t2"]["top_3"]
+        row["motifs_t1"] = analysis["t1"]["motifs"]
+        row["motifs_t2"] = analysis["t2"]["motifs"]
+    training_path = PROJECT_ROOT / "results" / "nlp" / "lora_training.json"
+    comparison_path = PROJECT_ROOT / "results" / "nlp" / "extraction_comparison_validation.json"
+    nlp_training = json.loads(training_path.read_text(encoding="utf-8")) if training_path.is_file() else None
+    comparison_full = json.loads(comparison_path.read_text(encoding="utf-8")) if comparison_path.is_file() else None
+    nlp_comparison = ({key: comparison_full[key] for key in ("before_few_shot", "after_lora")}
+                      if comparison_full else None)
     return {
         "models": [scratch_metrics, resnet_metrics],
         "comparison": comparison,
@@ -168,6 +191,11 @@ def build_payload() -> Dict[str, Any]:
         "f4_calibration": _build_f4_calibration(),
         "maroc": maroc,
         "maroc_eval": maroc_eval,
+        "bitemporal": bitemporal,
+        "nlp": {
+            "training": nlp_training,
+            "comparison": nlp_comparison,
+        },
     }
 
 

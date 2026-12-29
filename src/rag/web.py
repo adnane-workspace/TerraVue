@@ -7,18 +7,34 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
+from src.agent.core import TerraVueAgent
 from src.rag.answer import answer
 from src.rag.llm import ModelUnavailable, generate_answer
 from src.rag.search import INDEX, ROOT
 
 ALLOWED_DIRS = ("presentation", "results", "data/external/maroc50/tiles", "data/raw/eurosat")
-ALLOWED_FILES = {"TerraVue.html"}
-ALLOWED_SUFFIXES = {".js", ".css", ".png", ".jpg", ".jpeg", ".csv", ".zip"}
+ALLOWED_FILES = {"TerraVue.html", "data/rag_nvidia_review.csv",
+                 "data/rag_reference_assistant_triage.csv", "data/rag_final_questions.csv",
+                 "data/nlp/extraction/train.jsonl", "data/nlp/extraction/validation.jsonl",
+                 "data/nlp/extraction/test_manuel_modele.csv",
+                 "results/nlp/extraction_baseline_validation.json",
+                 "results/nlp/lora_training.json",
+                 "results/nlp/extraction_comparison_validation.json"}
+ALLOWED_SUFFIXES = {".js", ".css", ".png", ".jpg", ".jpeg", ".csv", ".zip", ".pdf"}
+PRIVATE_RESULT_NAMES = {"predictions_reservees.csv"}
+AGENT = TerraVueAgent()
 
 
 class TerraVueHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
+
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+    def do_HEAD(self) -> None:
+        self.send_error(405, "Méthode non disponible")
 
     def _json(self, status: int, payload: dict) -> None:
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -50,18 +66,19 @@ class TerraVueHandler(SimpleHTTPRequestHandler):
 
         relative = unquote(parsed.path).lstrip("/") or "TerraVue.html"
         path = (ROOT / relative).resolve()
-        allowed = path == ROOT / "TerraVue.html" or (
+        allowed = relative in ALLOWED_FILES or (
             path.suffix.lower() in ALLOWED_SUFFIXES
             and any(path.is_relative_to(ROOT / folder) for folder in ALLOWED_DIRS)
         )
-        if not allowed or not path.is_file():
+        if not allowed or path.name in PRIVATE_RESULT_NAMES or not path.is_file():
             self.send_error(404, "Fichier introuvable")
             return
         self.path = "/" + relative
         super().do_GET()
 
     def do_POST(self) -> None:
-        if urlsplit(self.path).path != "/api/rag/answer":
+        route = urlsplit(self.path).path
+        if route not in {"/api/rag/answer", "/api/agent/query"}:
             self.send_error(404, "Ressource introuvable")
             return
         try:
@@ -69,11 +86,22 @@ class TerraVueHandler(SimpleHTTPRequestHandler):
             if length < 1 or length > 4096:
                 raise ValueError("Taille de requête invalide.")
             payload = json.loads(self.rfile.read(length))
-            question = payload["question"].strip()
+            question = payload["question" if route == "/api/rag/answer" else "message"].strip()
             if not question or len(question) > 500:
                 raise ValueError("Saisissez une question de 1 à 500 caractères.")
         except (ValueError, KeyError, TypeError, AttributeError):
             self._json(400, {"error": "Saisissez une question de 1 à 500 caractères."})
+            return
+        if route == "/api/agent/query":
+            try:
+                result = AGENT.handle(question, payload.get("session_id", "default"))
+            except ValueError as exc:
+                self._json(400, {"error": str(exc)})
+                return
+            except (OSError, RuntimeError, KeyError) as exc:
+                self._json(500, {"error": f"Analyse indisponible : {exc}"})
+                return
+            self._json(200, result)
             return
         if not INDEX.is_file():
             self._json(503, {"error": "Index documentaire absent."})
@@ -84,6 +112,20 @@ class TerraVueHandler(SimpleHTTPRequestHandler):
             self._json(503, {"error": str(exc)})
             return
         self._json(200, result)
+
+    def do_DELETE(self) -> None:
+        route = urlsplit(self.path).path
+        prefix = "/api/agent/session/"
+        if not route.startswith(prefix):
+            self.send_error(404, "Ressource introuvable")
+            return
+        session_id = unquote(route[len(prefix):])
+        if not session_id or len(session_id) > 64 or not all(
+            char.isascii() and (char.isalnum() or char in "_-") for char in session_id
+        ):
+            self._json(400, {"error": "Identifiant de session invalide."})
+            return
+        self._json(200, {"supprimee": AGENT.delete_session(session_id)})
 
 
 def serve(host: str = "127.0.0.1", port: int = 8765) -> None:

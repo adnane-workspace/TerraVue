@@ -10,7 +10,9 @@ const sections = {
   gradcam: "Grad-CAM",
   doute: "Signalement du doute",
   maroc: "Atlas du Maroc",
+  bitemporal: "Deux dates",
   rag: "Documents RAG",
+  assistant: "Assistant",
 };
 
 const classLabelsFr = {
@@ -34,6 +36,8 @@ const lightboxContent = document.querySelector("#lightbox-content");
 const lightboxClose = document.querySelector("#lightbox-close");
 
 const fmt = new Intl.NumberFormat("fr-FR");
+const agentSessionId = `tv_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+const agentHistory = [];
 const pct = (x, digits = 2) =>
   (100 * Number(x)).toLocaleString("fr-FR", {
     minimumFractionDigits: digits,
@@ -342,6 +346,7 @@ function overview() {
         <div class="row">
           <a class="btn" href="#modeles">Comparer les modèles →</a>
           <a class="btn secondary" href="#donnees">Explorer EuroSAT</a>
+          <a class="btn secondary" href="results/rapport_intermediaire_terravue.pdf" target="_blank" rel="noopener">Rapport intermédiaire ↗</a>
         </div>
       </div>
       <div class="wall">
@@ -358,7 +363,7 @@ function overview() {
     </div>
 
     <span class="tag">Parcours du projet</span>
-    <h2 style="margin-top:6px">Toutes les étapes réalisées</h2>
+    <h2 style="margin-top:6px">Jalons réalisés et en cours</h2>
     <div class="pipeline">
       <a class="step-card" href="#donnees">
         <span class="badge ok">1 · Validé</span>
@@ -384,6 +389,16 @@ function overview() {
         <span class="badge warn">5 · Annotation</span>
         <strong>Atlas Maroc50</strong>
         <small>50 tuiles Sentinel-2 prêtes pour double lecture</small>
+      </a>
+      <a class="step-card" href="#bitemporal">
+        <span class="badge warn">6 · Relecture</span>
+        <strong>Comparaison entre deux dates</strong>
+        <small>6 sites analysés · transitions candidates à vérifier</small>
+      </a>
+      <a class="step-card" href="#assistant">
+        <span class="badge warn">7 · Prototype</span>
+        <strong>Assistant territorial</strong>
+        <small>Extraction, mémoire de session, outils et journal</small>
       </a>
     </div>
 
@@ -899,6 +914,69 @@ function doubt(categoryFilter = "all") {
   bindZoomImages();
 }
 
+function bitemporalView() {
+  const rows = data.bitemporal || [];
+  const candidateIds = rows.filter((r) => r.transition_candidate === "True").map((r) => r.site_id);
+  const candidates = candidateIds.length;
+  const flags = rows.reduce((count, r) => count + Number(r.a_verifier_t1 === "True") + Number(r.a_verifier_t2 === "True"), 0);
+  const reviewed = rows.filter((r) => r.human_review_completed === "True").length;
+  const top3 = (items) => (items || []).map((item) =>
+    `${esc(classLabelsFr[item.classe] || item.classe)} ${pct(item.score, 1)}`).join(" · ");
+  const tile = (id, date, label) => `
+    <figure>
+      <img class="grad-thumb" loading="lazy" src="results/bitemporal/${id}/${label}.png"
+        data-zoom-src="results/bitemporal/${id}/${label}.png"
+        data-zoom-title="${esc(id)} · ${esc(date)}"
+        data-zoom-tag="Sentinel-2 · 10 m/pixel" alt="${esc(id)} le ${esc(date)}"
+        style="width:160px;height:160px;object-fit:cover;image-rendering:pixelated;cursor:zoom-in">
+      <figcaption>${esc(date)}</figcaption>
+    </figure>`;
+  view.innerHTML = `
+    ${heading(
+      "Sentinel-2 · comparaison temporelle",
+      "Deux dates, même lieu",
+      "Six sites marocains acquis en 2024 et 2025 sur la même emprise de 640 × 640 m. Les classes ResNet18 décrivent des hypothèses à confronter aux images ; elles ne prouvent pas un changement d’occupation du sol."
+    )}
+    <div class="stats">
+      ${stat(rows.length, "Sites analysés", "Six secteurs distincts")}
+      ${stat(candidates, "Transitions de classes candidates", `${esc(candidateIds.join(", ") || "Aucune")} · à confirmer visuellement`, true)}
+      ${stat(`${flags} / ${rows.length * 2}`, "Images signalées par F4", "Aspect atypique par rapport à EuroSAT")}
+      ${stat(`${reviewed} / ${rows.length}`, "Revues visuelles reçues", "La validation humaine reste nécessaire")}
+    </div>
+    <div class="row">
+      <a class="btn" download href="results/bitemporal/revue_visuelle_6_sites.zip">Kit de relecture sans prédictions ↓</a>
+      <a class="btn secondary" href="results/bitemporal/cohort_summary.csv">Résumé des six sites (CSV)</a>
+      <button type="button" class="btn secondary" id="open-bitemporal-planche">Planche T1/T2</button>
+    </div>
+    <p class="activeInfo">F4 signale ${flags} images sur ${rows.length * 2}. Une différence de classe prédite est seulement une transition candidate ; une classe identique n’exclut pas des changements visibles. ${reviewed ? `${reviewed} avis visuel${reviewed > 1 ? "s" : ""} reçu${reviewed > 1 ? "s" : ""}.` : "Les avis humains sont encore absents."}</p>
+    <div class="grid">
+      ${rows.map((r) => {
+        const id = esc(r.site_id);
+        const changed = r.transition_candidate === "True";
+        const flaggedDates = [r.a_verifier_t1 === "True" ? "T1" : null,
+          r.a_verifier_t2 === "True" ? "T2" : null].filter(Boolean).join(" et ");
+        return `<article class="panel">
+          <span class="tag">${id} · ${esc(r.sector)}</span>
+          <h2>${esc(classLabelsFr[r.classe_t1] || r.classe_t1)} → ${esc(classLabelsFr[r.classe_t2] || r.classe_t2)}</h2>
+          <p><span class="badge ${changed ? "warn" : "ok"}">${changed ? "Transition candidate" : "Classe prédite identique"}</span>
+             <span class="badge warn">F4 : ${flaggedDates ? `${flaggedDates} à vérifier` : "aucun signalement"}</span></p>
+          <div class="row">${tile(id, r.date_t1, "t1")}${tile(id, r.date_t2, "t2")}</div>
+          <p class="sub"><strong>Top-3 T1 :</strong> ${top3(r.top3_t1)}</p>
+          <p class="sub"><strong>Top-3 T2 :</strong> ${top3(r.top3_t2)}</p>
+          <small class="mono">Scènes : ${esc(r.scene_t1)} · ${esc(r.scene_t2)}</small>
+          <div class="row" style="margin-top:12px">
+            <a class="link" href="results/bitemporal/${id}/t1_gradcam.png" target="_blank">Grad-CAM T1 ↗</a>
+            <a class="link" href="results/bitemporal/${id}/t2_gradcam.png" target="_blank">Grad-CAM T2 ↗</a>
+          </div>
+        </article>`;
+      }).join("")}
+    </div>`;
+  view.querySelector("#open-bitemporal-planche").onclick = () =>
+    openImageModal("results/bitemporal/planche_6_sites.png", "Six paires Sentinel-2 T1/T2",
+      "Relecture visuelle", "Planche sans prédictions : comparer les deux dates avant de conclure.");
+  bindZoomImages();
+}
+
 function atlas(initialSector = "", initialQuery = "") {
   const sectors = [...new Set(data.maroc.map((r) => r.sector))].sort();
   let selectedSector = initialSector;
@@ -1056,7 +1134,12 @@ function ragView() {
       <label for="rag-question">Votre question</label>
       <div class="rag-controls"><input id="rag-question" name="question" maxlength="500" required placeholder="Quelle est la résolution spatiale de Sentinel-2 ?"><button class="btn" type="submit">Rechercher</button><button class="btn secondary" id="rag-generate" type="button">Réponse NVIDIA</button></div>
     </form>
-    <div id="rag-status" class="activeInfo" role="status">La recherche couvre 30 documents indexés, dont deux par OCR. La réponse NVIDIA nécessite une clé API côté serveur. Vérifiez les passages et les réponses.</div>
+    <div class="row" style="margin:14px 0">
+      <a class="link" href="data/rag_nvidia_review.csv" download>20 réponses NVIDIA à relire ↓</a>
+      <a class="link" href="data/rag_reference_assistant_triage.csv" download>24 références à vérifier ↓</a>
+      <a class="link" href="data/rag_final_questions.csv" download>40 questions finales à rédiger ↓</a>
+    </div>
+    <div id="rag-status" class="activeInfo" role="status">La recherche couvre 30 documents indexés, dont deux par OCR. Le rappel@5 sur les questions de développement est de 18/40, encore sous l’objectif de 80 %. La réponse NVIDIA nécessite une clé API côté serveur. Vérifiez les passages et les réponses.</div>
     <div id="rag-answer" class="panel rag-hit" hidden></div>
     <div id="rag-results" class="rag-results"></div>`;
 
@@ -1104,6 +1187,89 @@ function ragView() {
   view.querySelector("#rag-generate").onclick = () => runRag(true);
 }
 
+function assistantView() {
+  const nlpTraining = data.nlp?.training;
+  const nlpComparison = data.nlp?.comparison;
+  const nlpTrainingText = nlpTraining?.status === "trained"
+    ? `LoRA local entraîné sur le modèle ouvert 1,5B. Meilleure époque : ${Number(nlpTraining.best_epoch)} ; perte de validation : ${Number(nlpTraining.best_validation_loss).toFixed(4)}.`
+    : "L’adaptateur LoRA local n’est pas encore terminé.";
+  const nlpComparisonText = nlpComparison
+    ? `Validation synthétique : few-shot ${Number(nlpComparison.before_few_shot.extraction_exacte)}/50 extractions exactes, LoRA ${Number(nlpComparison.after_lora.extraction_exacte)}/50 ; JSON valide ${Number(nlpComparison.before_few_shot.json_valide)}/50 puis ${Number(nlpComparison.after_lora.json_valide)}/50. Ce jeu a servi au développement et ne remplace pas le test manuel.`
+    : "La comparaison few-shot / LoRA sur la validation synthétique n’est pas encore disponible.";
+  view.innerHTML = heading(
+    "Assistant territorial · prototype guidé",
+    "Poser une question",
+    "Le prototype consulte les documents ou les résultats des six sites T1/T2, garde la zone et la période pendant cette session et montre les outils appelés. Les surfaces de quatre zones et l’agent LLM évalué restent à construire."
+  ) + `<div class="panel">
+      <form id="agent-form">
+        <label for="agent-message">Votre demande</label>
+        <div class="rag-controls"><input id="agent-message" maxlength="500" required placeholder="Comment l'occupation du sol a changé sur MA003 entre 2024 et 2025 ?"><button class="btn" type="submit">Envoyer</button></div>
+      </form>
+      <div class="row" style="margin-top:12px"><button type="button" class="btn secondary" id="agent-clear">Effacer cette session</button></div>
+      <p id="agent-status" class="sub" role="status">Une décision foncière ou juridique demande un urbaniste. Le prototype ne conclut jamais à une infraction.</p>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <span class="tag">F5 · extraction structurée</span>
+      <h2>Jeu de demandes territoriales</h2>
+      <p>300 demandes synthétiques d’entraînement et 50 de validation sont préparées. Le test de 50 demandes doit être rédigé et annoté à la main, comme demandé par le cahier des charges.</p>
+      <p><strong>Diagnostic de développement :</strong> l’extracteur déterministe obtient 21/50 extractions exactes sur la validation synthétique.</p>
+      <p>${esc(nlpTrainingText)}</p>
+      <p>${esc(nlpComparisonText)}</p>
+      <div class="row">
+        <a class="link" href="data/nlp/extraction/train.jsonl" download>Entraînement ↓</a>
+        <a class="link" href="data/nlp/extraction/validation.jsonl" download>Validation ↓</a>
+        <a class="link" href="data/nlp/extraction/test_manuel_modele.csv" download>Grille du test manuel ↓</a>
+        <a class="link" href="results/nlp/extraction_baseline_validation.json" download>Diagnostic détaillé ↓</a>
+        ${nlpTraining?.status === "trained" ? `<a class="link" href="results/nlp/lora_training.json" download>Journal LoRA ↓</a>` : ""}
+        ${nlpTraining?.status === "trained" ? `<a class="link" href="results/nlp/extraction_lora_adapter.zip" download>Adaptateur LoRA ↓</a>` : ""}
+        ${nlpComparison ? `<a class="link" href="results/nlp/extraction_comparison_validation.json" download>Comparaison détaillée ↓</a>` : ""}
+      </div>
+    </div><div id="agent-history"></div>`;
+  const host = view.querySelector("#agent-history");
+  const status = view.querySelector("#agent-status");
+  function draw() {
+    host.innerHTML = agentHistory.map((entry) => `<article class="panel" style="margin-top:14px">
+      <span class="tag">Demande</span><p>${esc(entry.message)}</p>
+      <span class="tag">TerraVue</span><p>${esc(entry.response.reponse || entry.response.question || "")}</p>
+      ${entry.response.sources?.length ? `<p class="sub"><strong>Sources consultées :</strong> ${entry.response.sources.map((source) => {
+        let url = "#";
+        try { const parsed = new URL(source.source_url); if (["http:", "https:"].includes(parsed.protocol)) url = parsed.href; } catch {}
+        return `<a class="link" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(source.title)} (${esc(source.organization)}, ${esc(source.publication_date)}), p. ${Number(source.page)}</a>`;
+      }).join(" · ")}</p>` : ""}
+      <details><summary>Extraction et journal des outils</summary><pre>${esc(JSON.stringify({extraction: entry.response.extraction, journal: entry.response.journal}, null, 2))}</pre></details>
+    </article>`).join("");
+  }
+  draw();
+  view.querySelector("#agent-form").onsubmit = async (event) => {
+    event.preventDefault();
+    const input = view.querySelector("#agent-message");
+    const message = input.value.trim();
+    if (!message) return;
+    status.textContent = "Analyse en cours…";
+    try {
+      const reply = await fetch("/api/agent/query", {method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message, session_id: agentSessionId})});
+      const response = await reply.json();
+      if (!reply.ok) throw new Error(response.error || "Assistant indisponible.");
+      agentHistory.push({message, response});
+      input.value = "";
+      draw();
+      status.textContent = response.question ? "Une précision est nécessaire." : "Réponse provisoire : vérifier les sources et les images.";
+    } catch (error) {
+      status.textContent = error instanceof TypeError
+        ? "Démarrez le serveur local avec python -m src.rag.web."
+        : error.message;
+    }
+  };
+  view.querySelector("#agent-clear").onclick = async () => {
+    try { await fetch(`/api/agent/session/${agentSessionId}`, {method: "DELETE"}); } catch {}
+    agentHistory.length = 0;
+    draw();
+    status.textContent = "Conversation effacée de cette session.";
+  };
+}
+
 function render() {
   const raw = location.hash.slice(1);
   const key = Object.hasOwn(sections, raw) ? raw : "synthese";
@@ -1120,7 +1286,9 @@ function render() {
     gradcam: () => grad("SeaLake"),
     doute: () => doubt("all"),
     maroc: () => atlas(),
+    bitemporal: bitemporalView,
     rag: ragView,
+    assistant: assistantView,
   })[key]();
   document.title = `${sections[key]} · TerraVue`;
   window.scrollTo(0, 0);

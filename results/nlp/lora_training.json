@@ -1,0 +1,58 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_dir": "models/qwen2.5-1.5b-instruct",
+  "adapter_dir": "models/extraction_lora",
+  "method": "LoRA fp16",
+  "train_count": 300,
+  "validation_count": 50,
+  "tokens_max": 173,
+  "tokens_mean": 156.7,
+  "config": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_dir": "models/qwen2.5-1.5b-instruct",
+    "adapter_dir": "models/extraction_lora",
+    "train_file": "data/nlp/extraction/train.jsonl",
+    "validation_file": "data/nlp/extraction/validation.jsonl",
+    "epochs": 2,
+    "batch_size": 1,
+    "gradient_accumulation": 8,
+    "max_sequence_length": 256,
+    "learning_rate": 0.0002,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "seed": 42
+  },
+  "status": "trained",
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.02821749609473045,
+      "validation_loss": 0.00396991862973664,
+      "duration_seconds": 181.9
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.00017848193473279632,
+      "validation_loss": 0.005011039940218325,
+      "duration_seconds": 84.8
+    }
+  ],
+  "trainable_parameters": 2179072,
+  "all_parameters": 1545893376,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "best_epoch": 1,
+  "best_validation_loss": 0.00396991862973664,
+  "adapter_files": [
+    "adapter_config.json",
+    "adapter_model.safetensors",
+    "added_tokens.json",
+    "chat_template.jinja",
+    "merges.txt",
+    "README.md",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+  ]
+}

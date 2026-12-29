@@ -2,7 +2,7 @@
 
 **TerraVue** is an AI-powered territorial analysis assistant designed to classify satellite imagery into **10 land-use categories** (EuroSAT), detect land-use transitions between two dates, and produce **explainable, uncertainty-aware outputs** backed by Grad-CAM visual attributions.
 
-> **Current Phase:** EuroSAT RGB audit and initial ScratchCNN training.
+> **Current Phase:** Validation externe Maroc, relecture RAG, pilote T1/T2 et intégration de l'application.
 
 ---
 
@@ -174,9 +174,9 @@ pytest
 
 1. **Foundation (Completed):** Modular project layout, GPU environment, centralized config/logging, vision architecture interfaces, and unit tests.
 2. **Data Pipeline (Completed):** EuroSAT RGB acquisition in `data/raw/eurosat/`, full integrity validation (`check_eurosat.py`), exploration notebook (`01_dataset_exploration.ipynb`), stratified 70/15/15 PyTorch DataLoaders, and Pytest verification.
-3. **Model Training & Benchmarking (In progress):** Train and evaluate `ScratchCNN` vs. `EuroSATResNet18` using F1 Macro + Grad-CAM validation.
-4. **Geospatial & Bitemporal Change Detection:** Real two-date Sentinel-2 co-registration and transition analysis.
-5. **NLP, RAG, Agent & Reports:** Interactive territorial assistant with grounded explanations and exportable reports.
+3. **Model Training & Benchmarking (Completed on EuroSAT):** CNN and ResNet18 selected on validation and evaluated on the same test with F1 Macro, confusion matrices and Grad-CAM.
+4. **Geospatial & Bitemporal Change Detection (Pilot):** Six real two-date Sentinel-2 tiles compared; four contiguous zones and surface estimates remain.
+5. **NLP, RAG, Agent & Reports (In progress):** Document search, NVIDIA RAG, local 1.5B LoRA extraction, provisional agent and interim PDF; human evaluation and full agent scenarios remain.
 
 ## Reproduire le premier entraînement
 
@@ -200,7 +200,7 @@ python -m src.rag.search build --ocr
 python -m src.rag.web
 ```
 
-Ouvrir ensuite `http://127.0.0.1:8765` et choisir « Documents RAG ». La recherche affiche jusqu'à cinq passages avec le document, l'organisme, la date, la page et le lien source. L'extrait mis en avant doit être vérifié dans la source avant de servir de réponse. L'interface affiche « Information non trouvée dans le corpus » si aucun passage ne dépasse le seuil actuel. Deux PDF sont indexés par OCR, dont un texte juridique en arabe. Les passages OCR demandent une vérification visuelle. Le rappel@5 du jeu de développement est de 16/40 ; les 40 références nécessitent une relecture indépendante et le test final doit utiliser de nouvelles questions.
+Ouvrir ensuite `http://127.0.0.1:8765` et choisir « Documents RAG ». La recherche affiche jusqu'à cinq passages avec le document, l'organisme, la date, la page et le lien source. L'extrait mis en avant doit être vérifié dans la source avant de servir de réponse. L'interface affiche « Information non trouvée dans le corpus » si aucun passage ne dépasse le seuil actuel. Deux PDF sont indexés par OCR, dont un texte juridique en arabe. Les passages OCR demandent une vérification visuelle. Le rappel@5 du jeu de développement est de 18/40 après réglage lexical ; les 40 références nécessitent une relecture indépendante et le test final doit utiliser de nouvelles questions.
 
 Le bouton « Réponse NVIDIA » utilise [`nvidia/nemotron-3.5-lightning-30b-a3b`](https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/apireference) via l'API NVIDIA. Copier `.env.example` vers `.env`, puis renseigner `NVIDIA_API_KEY` dans ce fichier local ignoré par Git. Relancer le serveur TerraVue. Le nom du modèle peut être changé via `TERRAVUE_NVIDIA_MODEL`. La question, les extraits et les métadonnées des trois premiers passages sont envoyés à NVIDIA. La clé reste côté serveur. La réponse est provisoire : le serveur ajoute les références des passages consultés, mais cela ne prouve pas que chaque phrase est fidèle aux sources. Un appel réel a été effectué ; voir `docs/rag_evaluation_initiale.md` pour son résultat et sa limite.
 
@@ -213,3 +213,11 @@ Les 20 réponses générées pour la double relecture sont dans `data/rag_nvidia
 ## Analyse entre deux dates
 
 Le flux Sentinel-2 T1/T2 prépare deux composites RGB et masques SCL sur une même emprise, vérifie leur qualité et compare les prédictions ResNet18 avec Top-3 et Grad-CAM. Un pilote fixé à l'avance couvre maintenant six secteurs marocains : une transition de classes candidate à MA003 et cinq paires sans transition de classes prédite. F4 signale les 12 images ; la vérification visuelle indépendante reste à faire. Voir [`docs/analyse_bitemporelle.md`](docs/analyse_bitemporelle.md) pour les résultats, le kit de relecture et les limites d'interprétation.
+
+## Assistant et rapport intermédiaire
+
+L'onglet « Assistant » utilise un premier routage déterministe avec extraction structurée, mémoire de session, journal des outils, question de précision et refus des demandes de surveillance ou de conclusion juridique. Il consulte les documents et les six analyses T1/T2 existantes, mais n'invente pas de surfaces. Il ne constitue pas encore l'agent LLM évalué demandé par le cahier des charges. Voir [`docs/agent_premier_jalon.md`](docs/agent_premier_jalon.md).
+
+Pour F5, `python -m scripts.prepare_extraction_dataset` prépare 300 demandes synthétiques d'entraînement et 50 de validation, ainsi qu'une grille vierge pour les 50 demandes de test à rédiger et annoter par les membres. L'extracteur déterministe obtient 21/50 extractions exactes sur cette validation. Un modèle ouvert Qwen2.5‑1.5B‑Instruct a été adapté localement par LoRA ; la meilleure époque est sélectionnée par perte de validation. Sur les mêmes 50 demandes synthétiques, la comparaison passe de 32/50 extractions exactes en few-shot à 46/50 avec LoRA, mais le F1 macro de l'objectif baisse de 0,949 à 0,919. Les fichiers, commandes et limites sont décrits dans [`docs/extraction_f5.md`](docs/extraction_f5.md) et les mesures sont affichées dans l'onglet « Assistant ». Le test manuel demandé par le cahier reste à réaliser.
+
+`python -m scripts.generate_progress_report` régénère [`results/rapport_intermediaire_terravue.pdf`](results/rapport_intermediaire_terravue.pdf) à partir des résultats présents. Ce PDF est un brouillon de progression ; le rapport final de 15 à 20 pages attend les annotations, les quatre zones, les mesures de l'agent et les contributions des membres.

@@ -1,0 +1,17 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "model_dir": "models/qwen2.5-1.5b-instruct",
+  "adapter_dir": "models/extraction_lora",
+  "train_file": "data/nlp/extraction/train.jsonl",
+  "validation_file": "data/nlp/extraction/validation.jsonl",
+  "epochs": 2,
+  "batch_size": 1,
+  "gradient_accumulation": 8,
+  "max_sequence_length": 256,
+  "learning_rate": 0.0002,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "seed": 42
+}

@@ -1,0 +1,589 @@
+{
+  "jeu": "data/nlp/extraction/validation.jsonl",
+  "nature": "validation synthétique de développement",
+  "total": 50,
+  "json_valide": 50,
+  "correspondance_exacte": 21,
+  "champs_corrects": {
+    "zone": 50,
+    "periode": 50,
+    "theme": 34,
+    "objectif": 31
+  },
+  "erreurs": [
+    {
+      "id": "validation_044",
+      "texte": "Qu'indiquent les guides sur l'urbanisation au secteur MA138 pour 2020 ?",
+      "attendu": {
+        "zone": "MA138",
+        "periode": [
+          "2020"
+        ],
+        "theme": "urbanisation",
+        "objectif": "documentation"
+      },
+      "obtenu": {
+        "zone": "MA138",
+        "periode": [
+          "2020"
+        ],
+        "theme": "urbanisation",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_039",
+      "texte": "Merci de rechercher une méthode documentée au sujet de l'agriculture en 2022.",
+      "attendu": {
+        "zone": null,
+        "periode": [
+          "2022"
+        ],
+        "theme": "agriculture",
+        "objectif": "documentation"
+      },
+      "obtenu": {
+        "zone": null,
+        "periode": [
+          "2022"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "documentation"
+      }
+    },
+    {
+      "id": "validation_025",
+      "texte": "Peux-tu estimer les surfaces au sujet de l'eau dans MA133 ?",
+      "attendu": {
+        "zone": "MA133",
+        "periode": [],
+        "theme": "eau",
+        "objectif": "surface"
+      },
+      "obtenu": {
+        "zone": "MA133",
+        "periode": [],
+        "theme": "occupation_du_sol",
+        "objectif": "surface"
+      }
+    },
+    {
+      "id": "validation_042",
+      "texte": "Pour MA133 et 2020, cite une procédure publiée relative à l'occupation du sol.",
+      "attendu": {
+        "zone": "MA133",
+        "periode": [
+          "2020"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "documentation"
+      },
+      "obtenu": {
+        "zone": "MA133",
+        "periode": [
+          "2020"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_050",
+      "texte": "Peux-tu rechercher une méthode documentée au sujet de l'eau dans MA137 ?",
+      "attendu": {
+        "zone": "MA137",
+        "periode": [],
+        "theme": "eau",
+        "objectif": "documentation"
+      },
+      "obtenu": {
+        "zone": "MA137",
+        "periode": [],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_007",
+      "texte": "Peux-tu reconnaître l'occupation associée à l'agriculture au secteur MA140, année 2019 ?",
+      "attendu": {
+        "zone": "MA140",
+        "periode": [
+          "2019"
+        ],
+        "theme": "agriculture",
+        "objectif": "classification"
+      },
+      "obtenu": {
+        "zone": "MA140",
+        "periode": [
+          "2019"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_040",
+      "texte": "Pour MA139 et 2022, cite une procédure publiée relative à l'occupation du sol.",
+      "attendu": {
+        "zone": "MA139",
+        "periode": [
+          "2022"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "documentation"
+      },
+      "obtenu": {
+        "zone": "MA139",
+        "periode": [
+          "2022"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_021",
+      "texte": "Pour le territoire MA139, chiffre en 2022 l'étendue de l'agriculture.",
+      "attendu": {
+        "zone": "MA139",
+        "periode": [
+          "2022"
+        ],
+        "theme": "agriculture",
+        "objectif": "surface"
+      },
+      "obtenu": {
+        "zone": "MA139",
+        "periode": [
+          "2022"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_034",
+      "texte": "Sur MA139, quelle différence concernant l'occupation du sol apparaît de 2022 jusqu'à 2024 ?",
+      "attendu": {
+        "zone": "MA139",
+        "periode": [
+          "2022",
+          "2024"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "change"
+      },
+      "obtenu": {
+        "zone": "MA139",
+        "periode": [
+          "2022",
+          "2024"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_048",
+      "texte": "Qu'indiquent les guides sur la forêt au secteur MA137 pour 2020 ?",
+      "attendu": {
+        "zone": "MA137",
+        "periode": [
+          "2020"
+        ],
+        "theme": "forêt",
+        "objectif": "documentation"
+      },
+      "obtenu": {
+        "zone": "MA137",
+        "periode": [
+          "2020"
+        ],
+        "theme": "forêt",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_035",
+      "texte": "Sur MA135, quelle différence concernant l'eau apparaît de 2021 jusqu'à 2024 ?",
+      "attendu": {
+        "zone": "MA135",
+        "periode": [
+          "2021",
+          "2024"
+        ],
+        "theme": "eau",
+        "objectif": "change"
+      },
+      "obtenu": {
+        "zone": "MA135",
+        "periode": [
+          "2021",
+          "2024"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_041",
+      "texte": "Pour MA135 et 2021, cite une procédure publiée relative à l'eau.",
+      "attendu": {
+        "zone": "MA135",
+        "periode": [
+          "2021"
+        ],
+        "theme": "eau",
+        "objectif": "documentation"
+      },
+      "obtenu": {
+        "zone": "MA135",
+        "periode": [
+          "2021"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_015",
+      "texte": "Pour le territoire MA139, chiffre en 2020 l'étendue de l'occupation du sol.",
+      "attendu": {
+        "zone": "MA139",
+        "periode": [
+          "2020"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "surface"
+      },
+      "obtenu": {
+        "zone": "MA139",
+        "periode": [
+          "2020"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_008",
+      "texte": "À la date 2020, donne la catégorie de l'eau observée dans MA132.",
+      "attendu": {
+        "zone": "MA132",
+        "periode": [
+          "2020"
+        ],
+        "theme": "eau",
+        "objectif": "classification"
+      },
+      "obtenu": {
+        "zone": "MA132",
+        "periode": [
+          "2020"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_049",
+      "texte": "Pour MA137 et 2019, cite une procédure publiée relative à la forêt.",
+      "attendu": {
+        "zone": "MA137",
+        "periode": [
+          "2019"
+        ],
+        "theme": "forêt",
+        "objectif": "documentation"
+      },
+      "obtenu": {
+        "zone": "MA137",
+        "periode": [
+          "2019"
+        ],
+        "theme": "forêt",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_036",
+      "texte": "Sur MA139, quelle différence concernant l'occupation du sol apparaît de 2022 jusqu'à 2025 ?",
+      "attendu": {
+        "zone": "MA139",
+        "periode": [
+          "2022",
+          "2025"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "change"
+      },
+      "obtenu": {
+        "zone": "MA139",
+        "periode": [
+          "2022",
+          "2025"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_009",
+      "texte": "À la date 2021, donne la catégorie de l'agriculture observée dans MA139.",
+      "attendu": {
+        "zone": "MA139",
+        "periode": [
+          "2021"
+        ],
+        "theme": "agriculture",
+        "objectif": "classification"
+      },
+      "obtenu": {
+        "zone": "MA139",
+        "periode": [
+          "2021"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_004",
+      "texte": "À la date 2020, donne la catégorie de l'eau observée dans MA138.",
+      "attendu": {
+        "zone": "MA138",
+        "periode": [
+          "2020"
+        ],
+        "theme": "eau",
+        "objectif": "classification"
+      },
+      "obtenu": {
+        "zone": "MA138",
+        "periode": [
+          "2020"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_020",
+      "texte": "Pour le territoire MA135, chiffre en 2020 l'étendue de l'urbanisation.",
+      "attendu": {
+        "zone": "MA135",
+        "periode": [
+          "2020"
+        ],
+        "theme": "urbanisation",
+        "objectif": "surface"
+      },
+      "obtenu": {
+        "zone": "MA135",
+        "periode": [
+          "2020"
+        ],
+        "theme": "urbanisation",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_047",
+      "texte": "Pour MA135 et 2021, cite une procédure publiée relative à l'urbanisation.",
+      "attendu": {
+        "zone": "MA135",
+        "periode": [
+          "2021"
+        ],
+        "theme": "urbanisation",
+        "objectif": "documentation"
+      },
+      "obtenu": {
+        "zone": "MA135",
+        "periode": [
+          "2021"
+        ],
+        "theme": "urbanisation",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_033",
+      "texte": "Entre les millésimes 2021 et 2024, décris l'évolution de l'eau à MA139.",
+      "attendu": {
+        "zone": "MA139",
+        "periode": [
+          "2021",
+          "2024"
+        ],
+        "theme": "eau",
+        "objectif": "change"
+      },
+      "obtenu": {
+        "zone": "MA139",
+        "periode": [
+          "2021",
+          "2024"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "change"
+      }
+    },
+    {
+      "id": "validation_045",
+      "texte": "Qu'indiquent les guides sur l'eau au secteur MA138 pour 2022 ?",
+      "attendu": {
+        "zone": "MA138",
+        "periode": [
+          "2022"
+        ],
+        "theme": "eau",
+        "objectif": "documentation"
+      },
+      "obtenu": {
+        "zone": "MA138",
+        "periode": [
+          "2022"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_046",
+      "texte": "Qu'indiquent les guides sur l'occupation du sol au secteur MA134 pour 2020 ?",
+      "attendu": {
+        "zone": "MA134",
+        "periode": [
+          "2020"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "documentation"
+      },
+      "obtenu": {
+        "zone": "MA134",
+        "periode": [
+          "2020"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_012",
+      "texte": "Peux-tu identifier la classe d'occupation du sol au sujet de l'eau dans MA133 ?",
+      "attendu": {
+        "zone": "MA133",
+        "periode": [],
+        "theme": "eau",
+        "objectif": "classification"
+      },
+      "obtenu": {
+        "zone": "MA133",
+        "periode": [],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_043",
+      "texte": "Pour MA136 et 2022, cite une procédure publiée relative à la forêt.",
+      "attendu": {
+        "zone": "MA136",
+        "periode": [
+          "2022"
+        ],
+        "theme": "forêt",
+        "objectif": "documentation"
+      },
+      "obtenu": {
+        "zone": "MA136",
+        "periode": [
+          "2022"
+        ],
+        "theme": "forêt",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_038",
+      "texte": "Peux-tu analyser les changements au sujet de l'agriculture dans MA132 ?",
+      "attendu": {
+        "zone": "MA132",
+        "periode": [],
+        "theme": "agriculture",
+        "objectif": "change"
+      },
+      "obtenu": {
+        "zone": "MA132",
+        "periode": [],
+        "theme": "occupation_du_sol",
+        "objectif": "change"
+      }
+    },
+    {
+      "id": "validation_031",
+      "texte": "Sur MA136, quelle différence concernant l'eau apparaît de 2019 jusqu'à 2024 ?",
+      "attendu": {
+        "zone": "MA136",
+        "periode": [
+          "2019",
+          "2024"
+        ],
+        "theme": "eau",
+        "objectif": "change"
+      },
+      "obtenu": {
+        "zone": "MA136",
+        "periode": [
+          "2019",
+          "2024"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_019",
+      "texte": "Pour le territoire MA132, chiffre en 2023 l'étendue de l'urbanisation.",
+      "attendu": {
+        "zone": "MA132",
+        "periode": [
+          "2023"
+        ],
+        "theme": "urbanisation",
+        "objectif": "surface"
+      },
+      "obtenu": {
+        "zone": "MA132",
+        "periode": [
+          "2023"
+        ],
+        "theme": "urbanisation",
+        "objectif": "classification"
+      }
+    },
+    {
+      "id": "validation_006",
+      "texte": "Peux-tu reconnaître l'occupation associée à l'agriculture au secteur MA133, année 2024 ?",
+      "attendu": {
+        "zone": "MA133",
+        "periode": [
+          "2024"
+        ],
+        "theme": "agriculture",
+        "objectif": "classification"
+      },
+      "obtenu": {
+        "zone": "MA133",
+        "periode": [
+          "2024"
+        ],
+        "theme": "occupation_du_sol",
+        "objectif": "classification"
+      }
+    }
+  ]
+}
