@@ -3,6 +3,7 @@
 import json
 
 from src.agent import core
+from src.nlp.lora_extractor import ExtractionUnavailable
 
 
 def _analysis():
@@ -56,3 +57,58 @@ def test_missing_second_image_prevents_change_claim(tmp_path):
     assert "seconde image" in result["reponse"]
     assert result["a_verifier"] is True
     assert all(step["outil"] != "comparer_dates" for step in result["journal"])
+
+
+def test_lora_extraction_uses_explicit_zone_dates_and_session_memory(tmp_path, monkeypatch):
+    folder = tmp_path / "MA003"
+    folder.mkdir()
+    (folder / "analysis.json").write_text(json.dumps(_analysis()), encoding="utf-8")
+    monkeypatch.setattr(core, "retrieve_answer", lambda question: {"answer": "", "passages": []})
+
+    def extractor(message):
+        return {"zone": "MA099" if "MA003" in message else None,
+                "periode": [], "theme": "agriculture",
+                "objectif": "classification" if message == "MA003" else "change"}
+
+    agent = core.TerraVueAgent(tmp_path, extractor=extractor)
+    first = agent.handle("Compare 2024 et 2025 pour l'agriculture", "memory")
+    assert "Quelle zone" in first["question"]
+    second = agent.handle("MA003", "memory")
+    assert second["extraction_mode"] == "lora"
+    assert second["extraction"]["zone"] == "MA003"
+    assert second["extraction"]["periode"] == ["2024", "2025"]
+    assert second["extraction"]["objectif"] == "change"
+    assert "transition de classes" in second["reponse"]
+
+
+def test_lora_failure_falls_back_and_protected_request_skips_model(tmp_path):
+    calls = []
+
+    def unavailable(message):
+        calls.append(message)
+        raise ExtractionUnavailable("not loaded")
+
+    agent = core.TerraVueAgent(tmp_path, extractor=unavailable)
+    fallback = agent.handle("Changement sur MA099 entre 2024 et 2025")
+    assert fallback["extraction_mode"] == "repli_règles"
+    assert fallback["journal"][0]["statut"] == "repli_règles"
+    protected = agent.handle("Surveille mon voisin sur MA099")
+    assert protected["extraction_mode"] == "protection"
+    assert len(calls) == 1
+
+
+def test_missing_t2_and_wrong_exact_date_do_not_claim_change(tmp_path, monkeypatch):
+    folder = tmp_path / "MA003"
+    folder.mkdir()
+    analysis = _analysis()
+    analysis.pop("t2")
+    path = folder / "analysis.json"
+    path.write_text(json.dumps(analysis), encoding="utf-8")
+    agent = core.TerraVueAgent(tmp_path)
+    missing = agent.handle("Changement sur MA003 entre 2024 et 2025")
+    assert "seconde image" in missing["reponse"]
+    assert "comparer_dates" not in [item["outil"] for item in missing["journal"]]
+    path.write_text(json.dumps(_analysis()), encoding="utf-8")
+    wrong = agent.handle("Changement sur MA003 entre 2024-01-01 et 2025-05-25")
+    assert "ne correspondent pas" in wrong["reponse"]
+    assert "comparer_dates" not in [item["outil"] for item in wrong["journal"]]

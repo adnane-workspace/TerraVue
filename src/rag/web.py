@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from src.agent.core import TerraVueAgent
+from src.nlp.lora_extractor import LoRAExtractor
 from src.rag.answer import answer
 from src.rag.llm import ModelUnavailable, generate_answer
 from src.rag.search import INDEX, ROOT
@@ -22,7 +23,7 @@ ALLOWED_FILES = {"TerraVue.html", "data/rag_nvidia_review.csv",
                  "results/nlp/extraction_comparison_validation.json"}
 ALLOWED_SUFFIXES = {".js", ".css", ".png", ".jpg", ".jpeg", ".csv", ".zip", ".pdf"}
 PRIVATE_RESULT_NAMES = {"predictions_reservees.csv"}
-AGENT = TerraVueAgent()
+AGENT = TerraVueAgent(extractor=LoRAExtractor())
 
 
 class TerraVueHandler(SimpleHTTPRequestHandler):

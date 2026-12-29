@@ -1197,9 +1197,9 @@ function assistantView() {
     ? `Validation synthétique : few-shot ${Number(nlpComparison.before_few_shot.extraction_exacte)}/50 extractions exactes, LoRA ${Number(nlpComparison.after_lora.extraction_exacte)}/50 ; JSON valide ${Number(nlpComparison.before_few_shot.json_valide)}/50 puis ${Number(nlpComparison.after_lora.json_valide)}/50. Ce jeu a servi au développement et ne remplace pas le test manuel.`
     : "La comparaison few-shot / LoRA sur la validation synthétique n’est pas encore disponible.";
   view.innerHTML = heading(
-    "Assistant territorial · prototype guidé",
+    "Assistant territorial · extraction LoRA locale",
     "Poser une question",
-    "Le prototype consulte les documents ou les résultats des six sites T1/T2, garde la zone et la période pendant cette session et montre les outils appelés. Les surfaces de quatre zones et l’agent LLM évalué restent à construire."
+    "Le LoRA local extrait zone, période, thème et objectif. Le routage utilise les documents ou les six sites T1/T2 et conserve la zone et la période pendant la session. Si le modèle local échoue, un repli par règles est indiqué. Les surfaces de quatre zones et l’agent LLM complet restent à construire."
   ) + `<div class="panel">
       <form id="agent-form">
         <label for="agent-message">Votre demande</label>
@@ -1230,7 +1230,7 @@ function assistantView() {
   function draw() {
     host.innerHTML = agentHistory.map((entry) => `<article class="panel" style="margin-top:14px">
       <span class="tag">Demande</span><p>${esc(entry.message)}</p>
-      <span class="tag">TerraVue</span><p>${esc(entry.response.reponse || entry.response.question || "")}</p>
+      <span class="tag">TerraVue · extraction ${esc(entry.response.extraction_mode || "inconnue")}</span><p>${esc(entry.response.reponse || entry.response.question || "")}</p>
       ${entry.response.sources?.length ? `<p class="sub"><strong>Sources consultées :</strong> ${entry.response.sources.map((source) => {
         let url = "#";
         try { const parsed = new URL(source.source_url); if (["http:", "https:"].includes(parsed.protocol)) url = parsed.href; } catch {}
@@ -1245,7 +1245,7 @@ function assistantView() {
     const input = view.querySelector("#agent-message");
     const message = input.value.trim();
     if (!message) return;
-    status.textContent = "Analyse en cours…";
+    status.textContent = "Extraction locale et analyse en cours… Le premier chargement LoRA peut prendre quelques secondes.";
     try {
       const reply = await fetch("/api/agent/query", {method: "POST",
         headers: {"Content-Type": "application/json"},

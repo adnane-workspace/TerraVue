@@ -14,20 +14,12 @@ import random
 import time
 from pathlib import Path
 
+from src.nlp.prompt import SYSTEM_PROMPT
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "configs" / "extraction_lora.json"
 RESULT = ROOT / "results" / "nlp" / "lora_training.json"
-SYSTEM_PROMPT = (
-    "Extrais les informations de la demande territoriale. Réponds uniquement "
-    "avec un objet JSON valide contenant exactement zone, periode, theme, objectif. "
-    "zone est un identifiant ou null ; periode est une liste d'années ; "
-    "theme est urbanisation, agriculture, forêt, eau ou occupation_du_sol ; "
-    "objectif est classification, surface, change ou documentation. "
-    "N'invente pas les champs absents."
-)
-
-
 def load_cases(path: Path, expected: int) -> list[dict]:
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()
             if line.strip()]

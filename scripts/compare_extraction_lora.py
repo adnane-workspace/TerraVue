@@ -12,7 +12,8 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from scripts.train_extraction_lora import CONFIG, ROOT, SYSTEM_PROMPT, load_cases
+from scripts.train_extraction_lora import CONFIG, ROOT, load_cases
+from src.nlp.prompt import SYSTEM_PROMPT
 
 
 OUTPUT = ROOT / "results" / "nlp" / "extraction_comparison_validation.json"
