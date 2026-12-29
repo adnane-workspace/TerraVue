@@ -112,3 +112,37 @@ def test_missing_t2_and_wrong_exact_date_do_not_claim_change(tmp_path, monkeypat
     wrong = agent.handle("Changement sur MA003 entre 2024-01-01 et 2025-05-25")
     assert "ne correspondent pas" in wrong["reponse"]
     assert "comparer_dates" not in [item["outil"] for item in wrong["journal"]]
+
+
+def test_explicit_classification_overrides_wrong_lora_goal(tmp_path):
+    folder = tmp_path / "MA003"
+    folder.mkdir()
+    (folder / "analysis.json").write_text(json.dumps(_analysis()), encoding="utf-8")
+    agent = core.TerraVueAgent(tmp_path, extractor=lambda _: {
+        "zone": "MA003", "periode": ["2024"], "theme": "agriculture", "objectif": "documentation"})
+    result = agent.handle("Peux-tu reconnaître l'occupation associée à l'agriculture au secteur MA003, année 2024 ?")
+    assert result["extraction_mode"] == "lora"
+    assert result["extraction"]["objectif"] == "classification"
+    assert "classifier_tuiles" in [step["outil"] for step in result["journal"]]
+
+
+def test_explicit_documentation_with_zone_overrides_wrong_lora_goal(tmp_path, monkeypatch):
+    monkeypatch.setattr(core, "retrieve_answer", lambda _: {"answer": "Source à contrôler.", "passages": []})
+    agent = core.TerraVueAgent(tmp_path, extractor=lambda _: {
+        "zone": "MA003", "periode": ["2024"], "theme": "occupation_du_sol", "objectif": "classification"})
+    result = agent.handle("Quelle méthode documentée concerne l'occupation du sol à MA003 en 2024 ?")
+    assert result["extraction"]["objectif"] == "documentation"
+    assert [step["outil"] for step in result["journal"]] == ["extraire_demande", "recherche_documentaire"]
+
+
+def test_documentation_with_zone_survives_lora_failure(tmp_path, monkeypatch):
+    monkeypatch.setattr(core, "retrieve_answer", lambda _: {"answer": "Source à contrôler.", "passages": []})
+
+    def unavailable(_):
+        raise ExtractionUnavailable("invalid JSON")
+
+    agent = core.TerraVueAgent(tmp_path, extractor=unavailable)
+    result = agent.handle("Quelle méthode documentée concerne l'occupation du sol à MA003 en 2024 ?")
+    assert result["extraction_mode"] == "repli_règles"
+    assert result["extraction"]["objectif"] == "documentation"
+    assert [step["outil"] for step in result["journal"]] == ["extraire_demande", "recherche_documentaire"]

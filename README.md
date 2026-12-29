@@ -29,9 +29,9 @@ TerraVue/
 │   │   ├── inference.py     # Top-3 predictions, confidence & uncertainty flags
 │   │   ├── metrics.py       # F1 Macro, per-class F1 & confusion matrix
 │   │   └── change_detection.py # Bitemporal land-use transition comparison
-│   ├── nlp/                 # Placeholder: NLP query parsing & narrative generation
-│   ├── rag/                 # Placeholder: Retrieval-Augmented Generation
-│   ├── agent/               # Placeholder: Multi-tool territorial analysis agent
+│   ├── nlp/                 # Extraction F5 locale et adaptateur LoRA
+│   ├── rag/                 # Index, recherche et interface documentaire
+│   ├── agent/               # Routage, mémoire, garde-fous et journal des outils
 │   ├── geospatial/          # Placeholder: GeoTIFF / CRS & spatial alignment
 │   └── reports/             # Placeholder: Explainable report generation
 ├── scripts/
@@ -176,7 +176,7 @@ pytest
 2. **Data Pipeline (Completed):** EuroSAT RGB acquisition in `data/raw/eurosat/`, full integrity validation (`check_eurosat.py`), exploration notebook (`01_dataset_exploration.ipynb`), stratified 70/15/15 PyTorch DataLoaders, and Pytest verification.
 3. **Model Training & Benchmarking (Completed on EuroSAT):** CNN and ResNet18 selected on validation and evaluated on the same test with F1 Macro, confusion matrices and Grad-CAM.
 4. **Geospatial & Bitemporal Change Detection (Pilot):** Six real two-date Sentinel-2 tiles compared; four contiguous zones and surface estimates remain.
-5. **NLP, RAG, Agent & Reports (In progress):** Document search, NVIDIA RAG, local 1.5B LoRA extraction, provisional agent and interim PDF; human evaluation and full agent scenarios remain.
+5. **NLP, RAG, Agent & Reports (In progress):** Document search, NVIDIA RAG, local 1.5B LoRA extraction integrated into the assistant, local development scenarios and interim PDF; independent human evaluation remains.
 
 ## Reproduire le premier entraînement
 
@@ -212,11 +212,11 @@ Les 20 réponses générées pour la double relecture sont dans `data/rag_nvidia
 
 ## Analyse entre deux dates
 
-Le flux Sentinel-2 T1/T2 prépare deux composites RGB et masques SCL sur une même emprise, vérifie leur qualité et compare les prédictions ResNet18 avec Top-3 et Grad-CAM. Un pilote fixé à l'avance couvre maintenant six secteurs marocains : une transition de classes candidate à MA003 et cinq paires sans transition de classes prédite. F4 signale les 12 images ; la vérification visuelle indépendante reste à faire. Voir [`docs/analyse_bitemporelle.md`](docs/analyse_bitemporelle.md) pour les résultats, le kit de relecture et les limites d'interprétation.
+Le flux Sentinel-2 T1/T2 prépare deux composites RGB et masques SCL sur une même emprise, vérifie leur qualité et compare les prédictions ResNet18 avec Top-3 et Grad-CAM. Un pilote fixé à l'avance couvre maintenant six secteurs marocains : une transition de classes candidate à MA003 et cinq paires sans transition de classes prédite. F4 signale les 12 images ; la vérification visuelle indépendante reste à faire. Un agrégateur local vérifie l'adjacence de plusieurs tuiles et donne des surfaces de classes prédites avec des bornes liées au signalement F4, sans prétendre mesurer le changement réel. Les quatre zones contiguës restent à constituer. Voir [`docs/analyse_bitemporelle.md`](docs/analyse_bitemporelle.md) pour la commande, les résultats et les limites d'interprétation.
 
 ## Assistant et rapport intermédiaire
 
-L'onglet « Assistant » utilise un premier routage déterministe avec extraction structurée, mémoire de session, journal des outils, question de précision et refus des demandes de surveillance ou de conclusion juridique. Il consulte les documents et les six analyses T1/T2 existantes, mais n'invente pas de surfaces. Il ne constitue pas encore l'agent LLM évalué demandé par le cahier des charges. Voir [`docs/agent_premier_jalon.md`](docs/agent_premier_jalon.md).
+L'onglet « Assistant » utilise l'extracteur LoRA local F5 quand les poids et CUDA sont disponibles, puis valide ses quatre champs. Un repli déterministe prend le relais si l'extraction échoue. Les demandes explicites de documentation et de reconnaissance de l'occupation sont protégées contre une mauvaise orientation du modèle. L'assistant garde la mémoire de session, journalise au plus six outils, demande les précisions manquantes et refuse les demandes de surveillance ou de conclusion juridique. Il consulte les documents et les six analyses T1/T2 existantes, sans inventer de surfaces. Les scénarios locaux de développement ne remplacent pas l'évaluation indépendante demandée par le cahier. Voir [`docs/agent_premier_jalon.md`](docs/agent_premier_jalon.md) et [`docs/suivi_cahier_des_charges.md`](docs/suivi_cahier_des_charges.md).
 
 Pour F5, `python -m scripts.prepare_extraction_dataset` prépare 300 demandes synthétiques d'entraînement et 50 de validation, ainsi qu'une grille vierge pour les 50 demandes de test à rédiger et annoter par les membres. L'extracteur déterministe obtient 21/50 extractions exactes sur cette validation. Un modèle ouvert Qwen2.5‑1.5B‑Instruct a été adapté localement par LoRA ; la meilleure époque est sélectionnée par perte de validation. Sur les mêmes 50 demandes synthétiques, la comparaison passe de 32/50 extractions exactes en few-shot à 46/50 avec LoRA, mais le F1 macro de l'objectif baisse de 0,949 à 0,919. Les fichiers, commandes et limites sont décrits dans [`docs/extraction_f5.md`](docs/extraction_f5.md) et les mesures sont affichées dans l'onglet « Assistant ». Le test manuel demandé par le cahier reste à réaliser.
 

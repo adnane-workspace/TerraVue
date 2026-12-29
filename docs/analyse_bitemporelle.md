@@ -39,3 +39,11 @@ python -m scripts.import_bitemporal_review annotation_visuelle.csv
 ```
 
 L'import refuse les lignes incomplètes ou les dates incompatibles et conserve l'avis dans `results/bitemporal/visual_review.csv`. À ce stade, **aucune des six paires n'a reçu cette validation visuelle**. Le résumé du modèle reste descriptif et ne mesure pas la précision de détection d'un changement réel.
+
+## Préparer une zone contiguë à partir de tuiles vérifiées
+
+`python -m scripts.summarize_zone --zone-id zone_01 --analysis <tuile_1>/analysis.json <tuile_2>/analysis.json <tuile_3>/analysis.json <tuile_4>/analysis.json --out results/zones/zone_01.json` assemble des analyses **déjà calculées**. Le script vérifie les quatre GeoTIFF sources et leurs empreintes SHA-256 pour chaque tuile, les masques SCL, les dates du manifeste lorsqu'il existe, le CRS, l'échelle de 10 m/pixel et une grille rectangulaire complète sans chevauchement ni trou. Il refuse d'écraser un résultat existant.
+
+La sortie compte la surface des **classes prédites pour des tuiles entières**. Pour chaque classe, les bornes F4 traitent les tuiles « à vérifier » comme inconnues : la borne basse ne compte que les tuiles non signalées prédites dans cette classe ; la borne haute y ajoute toutes les tuiles signalées. Ces bornes ne sont pas des intervalles de confiance et ne corrigent pas les erreurs éventuelles sur les tuiles non signalées. Le script compte séparément les transitions de classes candidates ; il ne mesure pas la surface de changement réel ni une carte pixel par pixel.
+
+Les six sites du pilote sont dispersés et leurs dates diffèrent : ils ne constituent donc pas les quatre zones exigées. Il faut acquérir ou préparer localement de vraies tuiles adjacentes à deux dates cohérentes, puis effectuer la relecture visuelle et la validation terrain avant de conclure.

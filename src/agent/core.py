@@ -39,7 +39,7 @@ def extract_request(message: str, prior: Session) -> dict:
     lower = message.casefold()
     if any(term in lower for term in PRIVATE):
         goal = "protected_request"
-    elif any(term in lower for term in ("défin", "qu'est-ce", "que signifie", "méthode", "règle")) and not zone_match:
+    elif any(term in lower for term in ("défin", "qu'est-ce", "que signifie", "méthode", "règle")):
         goal = "documentation"
     elif any(term in lower for term in ("chang", "évol", "diminu", "augment", "entre deux dates")):
         goal = "change"
@@ -84,6 +84,11 @@ class TerraVueAgent:
         goal = proposed["objectif"]
         if prior.goal and not any(cue in lower for cue in INTENT_CUES):
             goal = prior.goal
+        # Explicit requests take precedence over a plausible but wrong LoRA intent.
+        if any(term in lower for term in ("défin", "qu'est-ce", "que signifie", "méthode", "règle")):
+            goal = "documentation"
+        elif "reconna" in lower and "occup" in lower:
+            goal = "classification"
         theme = proposed["theme"]
         if prior.theme != "occupation_du_sol" and not any(
             term in lower for term in ("forêt", "forest", "urban", "bâti", "agri",
@@ -169,7 +174,8 @@ class TerraVueAgent:
             analysis = json.loads(path.read_text(encoding="utf-8-sig"))
         except (OSError, ValueError):
             analysis = {}
-        if not all(key in analysis for key in ("date_t1", "date_t2", "t1", "t2")):
+        if not (all(isinstance(analysis.get(key), str) for key in ("date_t1", "date_t2"))
+                and all(isinstance(analysis.get(key), dict) for key in ("t1", "t2"))):
             return finish({"extraction": request, "reponse":
                     "La seconde image ou l'analyse de cette zone manque. Aucun changement ni surface n'est affirmé.",
                     "journal": trace, "a_verifier": True})
@@ -226,7 +232,7 @@ class TerraVueAgent:
                 parts.append("La recherche documentaire est indisponible ; aucune méthode sourcée n'est ajoutée.")
             log("rechercher_methode", status)
             if method["passages"]:
-                parts.append(method["answer"])
+                parts.append("Des passages documentaires sont proposés en sources ; vérifiez leur pertinence avant de les utiliser.")
         return finish({"extraction": request, "reponse": " ".join(parts), "journal": trace,
                 "a_verifier": True, "sources": [{key: hit[key] for key in
                     ("document_id", "title", "organization", "publication_date", "page", "source_url")}
