@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Annotation Maroc50 · membre 1</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #17392f; background: #f4f7f2; }
+    body { max-width: 960px; margin: auto; padding: 24px; }
+    h1 { margin-bottom: 6px; }
+    p { line-height: 1.5; }
+    .card { background: white; border: 1px solid #c8d6c9; border-radius: 12px; padding: 18px; margin: 16px 0; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button, select, textarea, .file-label { font: inherit; padding: 9px; border: 1px solid #829d90; border-radius: 7px; background: white; color: #17392f; }
+    button, .file-label { cursor: pointer; }
+    button.primary { background: #12664d; color: white; border-color: #12664d; }
+    button:focus-visible, select:focus-visible, textarea:focus-visible, .file-label:focus-visible { outline: 3px solid #f7af4a; }
+    .file-label input { display: none; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 1fr); gap: 24px; align-items: start; }
+    img { width: min(100%, 384px); image-rendering: pixelated; border: 1px solid #829d90; }
+    label.field { display: block; font-weight: 650; margin: 16px 0 6px; }
+    select, textarea { box-sizing: border-box; width: 100%; }
+    textarea { min-height: 100px; resize: vertical; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
+    .grid button { padding: 7px 3px; }
+    .grid button.done { background: #d9ede0; }
+    .grid button.current { outline: 3px solid #12664d; }
+    .hint { font-size: 0.9rem; color: #476054; }
+    .error { color: #a31e17; font-weight: 650; }
+    @media (max-width: 650px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Annotation indépendante · membre 1</h1>
+  <p>Ouvrir ce fichier <strong>après avoir extrait tout le ZIP</strong>. Examiner chaque tuile Sentinel-2 (640 × 640 m), choisir la classe dominante et noter un indice visuel. Ne pas consulter les prédictions avant la fin des deux annotations.</p>
+  <div class="card toolbar">
+    <strong id="progress">0 / 50 complétées</strong>
+    <button type="button" class="primary" id="export">Exporter mon CSV</button>
+    <label class="file-label">Reprendre depuis un CSV<input id="import" type="file" accept=".csv,text/csv"></label>
+  </div>
+  <p class="hint">Le navigateur tente de conserver la saisie sur cet ordinateur. Exporter régulièrement le CSV pour garder une copie. L’import accepte uniquement une grille de ce membre avec les 50 identifiants attendus.</p>
+  <p id="message" role="status" aria-live="polite"></p>
+  <div class="card layout">
+    <div>
+      <h2 id="tile-id">MA001</h2>
+      <img id="tile-image" src="tiles/MA001.png" alt="Tuile MA001">
+      <p class="hint">Agrandissement pixelisé pour observer les motifs. Utiliser « Indetermine » si la classe ne peut pas être décidée, et « HorsTaxonomie » si l’occupation dominante n’existe pas dans EuroSAT.</p>
+    </div>
+    <div>
+      <label class="field" for="classe">Classe dominante</label>
+      <select id="classe">
+        <option value="">Choisir une classe</option>
+        <option>AnnualCrop</option><option>Forest</option><option>HerbaceousVegetation</option>
+        <option>Highway</option><option>Industrial</option><option>Pasture</option>
+        <option>PermanentCrop</option><option>Residential</option><option>River</option><option>SeaLake</option>
+        <option>Indetermine</option><option>HorsTaxonomie</option>
+      </select>
+      <label class="field" for="note">Indice visuel ou motif</label>
+      <textarea id="note" placeholder="Ex. parcelles régulières, arbres espacés ; doute : sol nu ou culture"></textarea>
+      <div class="toolbar" style="margin-top: 16px">
+        <button type="button" id="previous">← Précédente</button>
+        <button type="button" id="next">Suivante →</button>
+      </div>
+    </div>
+  </div>
+  <h2>50 tuiles</h2>
+  <div class="grid" id="grid" aria-label="Choisir une tuile"></div>
+  <script>
+    "use strict";
+    const member = "1";
+    const ids = Array.from({length: 50}, (_, n) => `MA${String(n + 1).padStart(3, "0")}`);
+    const allowed = new Set([...document.querySelector("#classe").options].map(o => o.value).filter(Boolean));
+    const storageKey = `terravue-maroc50-member-${member}`;
+    const records = Object.fromEntries(ids.map(id => [id, {classe: "", note: ""}]));
+    let current = 0;
+    const el = id => document.getElementById(id);
+    function message(text, isError = false) {
+      el("message").textContent = text;
+      el("message").className = isError ? "error" : "hint";
+    }
+    function save() {
+      try { localStorage.setItem(storageKey, JSON.stringify(records)); }
+      catch { message("Sauvegarde locale indisponible : exporter le CSV pour garder la saisie.", true); }
+    }
+    function complete(id) { return allowed.has(records[id].classe) && records[id].note.trim() !== ""; }
+    function refreshProgress() {
+      el("progress").textContent = `${ids.filter(complete).length} / 50 complétées`;
+      el("grid").replaceChildren(...ids.map((tile, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = tile;
+        button.className = `${complete(tile) ? "done" : ""} ${index === current ? "current" : ""}`;
+        button.setAttribute("aria-label", `${tile}${complete(tile) ? ", complétée" : ", à compléter"}`);
+        button.addEventListener("click", () => { current = index; refresh(); });
+        return button;
+      }));
+    }
+    function refresh() {
+      const id = ids[current];
+      el("tile-id").textContent = id;
+      el("tile-image").src = `tiles/${id}.png`;
+      el("tile-image").alt = `Tuile ${id}`;
+      el("classe").value = records[id].classe;
+      el("note").value = records[id].note;
+      el("previous").disabled = current === 0;
+      el("next").disabled = current === ids.length - 1;
+      refreshProgress();
+    }
+    function update() {
+      records[ids[current]] = {classe: el("classe").value, note: el("note").value};
+      save(); refreshProgress();
+    }
+    function csvCell(value) { return `"${String(value).replaceAll('"', '""')}"`; }
+    function parseCsv(text) {
+      const rows = []; let row = [], field = "", quoted = false;
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        if (quoted) {
+          if (char === '"' && text[i + 1] === '"') { field += '"'; i++; }
+          else if (char === '"') quoted = false;
+          else field += char;
+        } else if (char === '"' && field === "") quoted = true;
+        else if (char === ",") { row.push(field); field = ""; }
+        else if (char === "\n" || char === "\r") {
+          if (char === "\r" && text[i + 1] === "\n") i++;
+          row.push(field); if (row.some(Boolean)) rows.push(row);
+          row = []; field = "";
+        } else field += char;
+      }
+      if (quoted) throw Error("Guillemet CSV non fermé.");
+      row.push(field); if (row.some(Boolean)) rows.push(row);
+      return rows;
+    }
+    el("classe").addEventListener("change", update);
+    el("note").addEventListener("input", update);
+    el("previous").addEventListener("click", () => { current--; refresh(); });
+    el("next").addEventListener("click", () => { current++; refresh(); });
+    el("export").addEventListener("click", () => {
+      const missing = ids.filter(id => !complete(id));
+      if (missing.length) { message(`${missing.length} tuile(s) sans classe valide ou sans note. Première : ${missing[0]}.`, true); current = ids.indexOf(missing[0]); refresh(); return; }
+      const body = ["id,classe,note", ...ids.map(id => [id, records[id].classe, records[id].note].map(csvCell).join(","))].join("\r\n") + "\r\n";
+      const url = URL.createObjectURL(new Blob(["\ufeff", body], {type: "text/csv;charset=utf-8"}));
+      const anchor = document.createElement("a");
+      anchor.href = url; anchor.download = `annotation_membre_${member}.csv`; anchor.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      message("CSV complet exporté. Envoyer ce fichier pour l’évaluation commune.");
+    });
+    el("import").addEventListener("change", async event => {
+      const file = event.target.files[0]; if (!file) return;
+      try {
+        if (file.name !== `annotation_membre_${member}.csv`) throw Error("Ce CSV n’appartient pas au membre " + member + ".");
+        const rows = parseCsv((await file.text()).replace(/^\ufeff/, ""));
+        if (rows.length !== 51 || rows[0].join(",") !== "id,classe,note") throw Error("La grille doit contenir les 50 tuiles et les colonnes id,classe,note.");
+        const seen = new Set();
+        const imported = {};
+        for (const row of rows.slice(1)) {
+          if (row.length !== 3) throw Error("Une ligne CSV ne contient pas exactement trois colonnes.");
+          const [id, classe, note] = row;
+          if (!ids.includes(id) || seen.has(id) || (classe && !allowed.has(classe))) throw Error("Identifiant ou classe invalide dans le CSV.");
+          seen.add(id);
+          imported[id] = {classe, note};
+        }
+        if (seen.size !== 50) throw Error("Il manque des identifiants.");
+        Object.assign(records, imported);
+        save(); refresh(); message("Grille importée.");
+      } catch (error) { message(error.message, true); }
+      event.target.value = "";
+    });
+    try {
+      const stored = JSON.parse(localStorage.getItem(storageKey) || "null");
+      if (stored && ids.every(id => stored[id] && (!stored[id].classe || allowed.has(stored[id].classe)))) {
+        for (const id of ids) records[id] = {classe: stored[id].classe || "", note: stored[id].note || ""};
+      }
+    } catch { /* Le CSV exporté reste la sauvegarde fiable. */ }
+    refresh();
+  </script>
+</body>
+</html>
